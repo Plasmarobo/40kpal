@@ -1,0 +1,119 @@
+# 40K PAL — Battle Companion
+
+A local, no-install web app that turns a **NewRecruit** / **BattleScribe** roster
+export into two things for *Warhammer 40,000* (10th edition):
+
+1. **Checklist & Flow** — a turn-by-turn list of the triggers your army actually
+   cares about (Oath of Moment, the Gladius **Combat Doctrines** choice, “at the
+   start of your Command phase…” abilities, Scouts/Infiltrators, reactive plays),
+   so you never forget to declare something.
+2. **Cards** — compact, datasheet-style reminder cards (text only — no images),
+   printable **2×2** on plain paper or cardstock, with stats, weapons, fully
+   elaborated rules, and a highlight of anything that **changes when an attached
+   leader is slain**.
+
+Inspired by the dearly-departed *40K Companion* app, with the data of NewRecruit
+and the presentation language of a Games Workshop datasheet.
+
+---
+
+## Quick start
+
+**Option A — double-click (works offline):**
+Open `index.html` in a modern browser, click **Load roster…** (or drag & drop your
+export anywhere on the page), and pick your NewRecruit `.json` / BattleScribe
+`.ros` / `.rosz` file.
+
+**Option B — local server (enables the one-click *Load sample* button):**
+
+```powershell
+cd 40kpal
+python -m http.server 8099
+# then browse to http://localhost:8099/
+```
+
+A sample roster (`GottaBlast.json`, a 2000-pt Dark Angels Gladius Task Force) is
+included so you can try everything immediately.
+
+### Supported exports
+- **NewRecruit** → *Export → JSON* (recommended) — richest data.
+- **BattleScribe** `.ros` (XML) or `.rosz` (zipped XML). `.rosz` is unzipped in the
+  browser with the built-in `DecompressionStream` (no dependencies).
+
+---
+
+## Printing the cards
+
+Cards are **landscape**, sized to **exactly a quarter page**, and laid out **4 per
+sheet (2×2)** so a printed page can be physically cut into four discrete cards.
+
+1. Go to the **Cards** tab.
+2. Pick **Paper** (US Letter / A4). The page prints **landscape**; each card is a
+   quarter of it (≈5.25×4 in on Letter, 140×96 mm on A4).
+3. **Density** sets the starting text size. Each card then **auto-compacts** to fit
+   its quarter-page box.
+4. Click **Print / Save PDF**. In the print dialog: margins **Default**, scale
+   **100%**, and enable **Background graphics** for the faction colours.
+
+**Overflow is never clipped.** A card first shrinks its text to fit; if a unit still
+has too much (e.g. a big multi-leader blob), the remainder flows onto a discrete
+**“(cont.)” continuation card** in the next cell — itself a full quarter-page card,
+so every physical cut yields a complete card.
+
+---
+
+## Filling the gaps (Rules Editor)
+
+NewRecruit exports don’t always include stratagems or enhancement text. The
+**Rules Editor** lets you:
+
+- **Add** custom reminders / stratagems (with phase + turn) — they appear in the
+  checklist and are tagged *Custom*.
+- **Re-file** any auto-detected trigger to a different phase, or **Hide** it.
+- Jot a per-unit **note** (e.g. “loses Azrael’s Sustained Hits if he dies”) that
+  prints on that unit’s card.
+
+Everything you add is saved in **your browser only** (localStorage). Use
+**Export notes** / **Import notes** to move your edits between machines or back
+them up as JSON.
+
+---
+
+## How it works
+
+| File | Responsibility |
+|------|----------------|
+| `js/unzip.js` | Dependency-free `.rosz` (ZIP) reader via `DecompressionStream`. |
+| `js/parser.js` | NewRecruit JSON **and** BattleScribe XML → one normalized model (units, statlines, weapons, abilities, core rules, leaders, damage brackets). |
+| `js/reminders.js` | Classifies army/detachment rules + unit abilities into turn phases; merges shared core rules; applies your overlay. |
+| `js/cards.js` | Renders the datasheet-style cards + leader-dependency highlights. |
+| `js/checklist.js` | Sequence bar + phase sections with checkable, expandable triggers. |
+| `js/editor.js` | The Rules Editor UI. |
+| `js/overlay.js` | localStorage persistence + JSON import/export. |
+| `js/app.js` | Controller: loading, tabs, print, drag-drop. |
+| `css/app.css`, `css/print.css` | Grimdark app chrome; datasheet cards; 2×2 print. |
+
+**Leader attachment:** if your export has Characters **attached** to their bodyguard
+units (NewRecruit nests the Character, with its *Leader* ability, inside the unit),
+the app reads that automatically and renders a single **combined card** — squad +
+leader statlines, merged weapons/abilities, summed points. Anything the leader
+grants is shown in place (blue enhanced numbers, sourced keywords) and ends if that
+Character is slain. You can override any attachment from the **Attachments** bar
+above the cards. If a list has *no* attachments set, each unit prints on its own and
+its card lists which Characters could join it.
+
+---
+
+## Privacy
+
+100% local. Your roster is never uploaded; there is no backend and no analytics.
+
+---
+
+## Notes & limitations
+
+- Phase classification is heuristic (keyword-based). It’s usually right; when it
+  isn’t, re-file the trigger in the Rules Editor.
+- Reminder/ability **text on cards comes from your own export**. Built-in labels
+  are short, original-worded memory joggers — this is an unofficial fan tool and
+  is not affiliated with or endorsed by Games Workshop.

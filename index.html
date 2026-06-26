@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>40K PAL — Battle Companion</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/print.css">
+<style id="pageStyle">@page { size: Letter; margin: 10mm; }</style>
+</head>
+<body class="paper-letter dens-compact">
+
+<header class="app-header no-print">
+  <div class="brand">
+    <span class="brand__sigil" aria-hidden="true">&#10040;</span>
+    <span class="brand__name">40K&nbsp;PAL</span>
+    <span class="brand__tag">battle companion</span>
+  </div>
+  <div class="brand__army" id="armySummary">
+    <span class="muted">No roster loaded</span>
+  </div>
+</header>
+
+<div class="toolbar no-print">
+  <label class="btn" for="file">Load roster&hellip;</label>
+  <input id="file" type="file" accept=".json,.ros,.rosz,.xml,.zip" hidden>
+  <button class="btn btn--ghost" id="btnSample" type="button">Load sample</button>
+  <span class="toolbar__hint">&hellip;or drag &amp; drop a NewRecruit / BattleScribe export anywhere on the page</span>
+</div>
+
+<nav class="tabs no-print" id="tabs" role="tablist">
+  <button class="tab is-active" data-tab="checklist" role="tab">Checklist&nbsp;&amp;&nbsp;Flow</button>
+  <button class="tab" data-tab="cards" role="tab">Cards</button>
+  <button class="tab" data-tab="editor" role="tab">Rules&nbsp;Editor</button>
+  <button class="tab" data-tab="about" role="tab">Help</button>
+</nav>
+
+<main>
+  <!-- CHECKLIST -->
+  <section id="tab-checklist" class="tab-panel is-active" role="tabpanel">
+    <div class="panel-controls no-print">
+      <div class="seg" id="turnSeg">
+        <button class="seg__btn is-active" data-turn="you" type="button">Your turn</button>
+        <button class="seg__btn" data-turn="opp" type="button">Opponent&rsquo;s turn</button>
+      </div>
+      <button class="btn btn--ghost" id="btnNewTurn" type="button">&#8635; New turn (reset checks)</button>
+      <label class="chk-inline"><input type="checkbox" id="optDense" checked> Compact</label>
+    </div>
+    <div id="checklistRoot" class="checklist-root">
+      <p class="empty-state">Load a roster to generate your turn-by-turn reminder flow.</p>
+    </div>
+  </section>
+
+  <!-- CARDS -->
+  <section id="tab-cards" class="tab-panel" role="tabpanel">
+    <div class="panel-controls cards-controls no-print">
+      <label class="ctl">Paper
+        <select id="paperSize">
+          <option value="Letter" selected>US Letter</option>
+          <option value="A4">A4</option>
+        </select>
+      </label>
+      <label class="ctl">Density
+        <select id="density">
+          <option value="dens-comfortable">Comfortable</option>
+          <option value="dens-compact" selected>Compact (4/page)</option>
+          <option value="dens-tiny">Tiny</option>
+        </select>
+      </label>
+      <label class="chk-inline"><input type="checkbox" id="optLeaderNotes" checked> Leader-dependency notes</label>
+      <label class="chk-inline"><input type="checkbox" id="optAbilityText" checked> Full ability text</label>
+      <button class="btn" id="btnPrint" type="button">&#128424; Print / Save PDF</button>
+    </div>
+    <div id="attachBar" class="attach-bar no-print"></div>
+    <div id="cardsRoot" class="cards-root">
+      <p class="empty-state no-print">Load a roster to generate printable cards.</p>
+    </div>
+  </section>
+
+  <!-- EDITOR -->
+  <section id="tab-editor" class="tab-panel" role="tabpanel">
+    <div class="panel-controls no-print">
+      <button class="btn btn--ghost" id="btnImportOverlay" type="button">Import notes&hellip;</button>
+      <input id="overlayFile" type="file" accept=".json" hidden>
+      <button class="btn btn--ghost" id="btnExportOverlay" type="button">Export notes</button>
+      <button class="btn btn--danger" id="btnResetOverlay" type="button">Clear my edits</button>
+      <span class="toolbar__hint">Add stratagems, fix phases, or jot &ldquo;if the leader dies&rdquo; notes. Saved in this browser.</span>
+    </div>
+    <div id="editorRoot" class="editor-root">
+      <p class="empty-state">Load a roster to edit its triggers and notes.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="tab-about" class="tab-panel" role="tabpanel">
+    <div class="about">
+      <h2>What this is</h2>
+      <p>Drop in a roster exported from <strong>NewRecruit</strong> (or any BattleScribe
+        <code>.ros</code>/<code>.rosz</code>) and 40K PAL builds two things:</p>
+      <ul>
+        <li><strong>Checklist &amp; Flow</strong> &mdash; a turn-by-turn list of the triggers your
+          army cares about (Oath of Moment, Combat Doctrines, &ldquo;at the start of your Command
+          phase&hellip;&rdquo; abilities, reactive plays) so you never forget to declare them.</li>
+        <li><strong>Cards</strong> &mdash; compact datasheet-style reminder cards, printable 2&times;2,
+          with stats, weapons, elaborated rules, and a highlight of anything that changes when an
+          attached leader is slain.</li>
+      </ul>
+      <h2>Privacy</h2>
+      <p>Everything runs locally in your browser. Your roster is never uploaded. Your edits live in
+        this browser&rsquo;s storage and can be exported as a JSON file.</p>
+      <h2>Filling the gaps</h2>
+      <p>NewRecruit exports don&rsquo;t always include stratagems or enhancement text. Use the
+        <strong>Rules Editor</strong> to add them, re-file any trigger to a different phase, or pin a
+        custom reminder. Your additions show up in the checklist and on the cards.</p>
+      <h2>Tips</h2>
+      <ul>
+        <li>For the one-click <em>Load sample</em> button and to avoid browser file limits, serve the
+          folder over a tiny local server (e.g. <code>python -m http.server</code>) &mdash; or just use
+          <em>Load roster&hellip;</em> / drag &amp; drop, which work by double-clicking
+          <code>index.html</code>.</li>
+        <li>Use your browser&rsquo;s print dialog &rarr; <em>Save as PDF</em>, set margins to Default,
+          and enable <em>Background graphics</em> for full-colour cards.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<div id="dropOverlay" class="drop-overlay no-print"><div class="drop-overlay__msg">Drop roster to load</div></div>
+<div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
+
+<script src="js/util.js"></script>
+<script src="js/unzip.js"></script>
+<script src="js/parser.js"></script>
+<script src="js/reminders.js"></script>
+<script src="js/overlay.js"></script>
+<script src="js/cards.js"></script>
+<script src="js/checklist.js"></script>
+<script src="js/editor.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

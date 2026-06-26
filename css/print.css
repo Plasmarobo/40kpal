@@ -1,0 +1,60 @@
+/* ===== Print: landscape sheets of exactly 4 cards (2x2), to be cut apart ===== */
+@media print {
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #fff;
+  }
+
+  /* Hide all app chrome */
+  .app-header,
+  .toolbar,
+  .tabs,
+  .panel-controls,
+  .attach-bar,
+  .drop-overlay,
+  .toast,
+  .no-print,
+  #tab-checklist,
+  #tab-editor,
+  #tab-about,
+  #pal-stage {
+    display: none !important;
+  }
+
+  main { margin: 0; padding: 0; }
+
+  /* Force the cards panel visible even if another tab is active on screen */
+  #tab-cards.tab-panel {
+    display: block !important;
+    margin: 0;
+    padding: 0;
+  }
+
+  .cards-root { display: block; }
+
+  /* Each sheet is one printed page: a 2x2 grid of fixed-size landscape cards. */
+  .sheet {
+    display: grid;
+    grid-template-columns: repeat(2, var(--card-w));
+    grid-template-rows: repeat(2, var(--card-h));
+    gap: var(--card-gap);
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    justify-content: center;
+    align-content: center;
+  }
+  .sheet + .sheet { break-before: page; page-break-before: always; }
+
+  .card { box-shadow: none !important; border: 1px solid #000; }
+
+  /* Make faction colours / dark headers actually print */
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+}
