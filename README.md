@@ -42,6 +42,26 @@ included so you can try everything immediately.
 
 ---
 
+## Desktop app (one-click, offline)
+
+Prefer a real app over opening `index.html`? Grab a standalone build from the repo's
+**[Releases](https://github.com/Plasmarobo/40kpal/releases)** page:
+
+| OS | Download | Run |
+|----|----------|-----|
+| Windows | `40K-PAL-<version>-portable.exe` | Double-click — no install. (Or `-setup.exe` to install.) |
+| macOS | `40K-PAL-<version>-<arch>.dmg` | Open, drag to Applications. First launch: right-click → **Open**. |
+| Linux | `40K-PAL-<version>-<arch>.AppImage` | `chmod +x`, then run. |
+
+Each build bundles its own runtime (Chromium, via Electron), so it is fully
+self-contained: **one-click, portable, and fetches nothing at runtime.** Everything
+still runs locally — no roster ever leaves your machine.
+
+> These builds are **unsigned**, so Windows SmartScreen (*More info → Run anyway*)
+> and macOS Gatekeeper (*right-click → Open*) will warn on first launch.
+
+---
+
 ## Printing the cards
 
 Cards are **landscape**, sized to **exactly a quarter page**, and laid out **4 per
@@ -101,6 +121,31 @@ grants is shown in place (blue enhanced numbers, sourced keywords) and ends if t
 Character is slain. You can override any attachment from the **Attachments** bar
 above the cards. If a list has *no* attachments set, each unit prints on its own and
 its card lists which Characters could join it.
+
+---
+
+## Building & releasing
+
+Desktop builds are produced by GitHub Actions ([.github/workflows/build.yml](.github/workflows/build.yml)):
+
+- **Tag a version** to build Windows/macOS/Linux and publish a Release with the
+  artifacts attached:
+  ```bash
+  npm version patch        # bumps package.json and creates a git tag
+  git push --follow-tags
+  ```
+- Or use **Run workflow** on the Actions tab to get downloadable artifacts without
+  cutting a release.
+
+Build locally:
+
+```bash
+npm install
+npm start        # open the app in a dev window
+npm run dist     # build portable/installer artifacts into dist/ for your OS
+```
+
+CI fetches Electron at build time; the resulting binaries fetch nothing at runtime.
 
 ---
 

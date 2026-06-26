@@ -1,0 +1,64 @@
+{
+  "name": "fortykpal",
+  "productName": "40K PAL",
+  "version": "1.0.0",
+  "description": "Warhammer 40,000 10th edition battle companion — turn-by-turn checklist and printable reminder cards.",
+  "private": true,
+  "author": {
+    "name": "plasmarobo"
+  },
+  "homepage": "https://github.com/Plasmarobo/40kpal",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder",
+    "dist:dir": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^31.7.6",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "eu.fan.fortykpal",
+    "productName": "40K PAL",
+    "copyright": "Unofficial fan tool. Not affiliated with Games Workshop.",
+    "asar": false,
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "electron/**",
+      "index.html",
+      "css/**",
+      "js/**",
+      "GottaBlast.json",
+      "README.md"
+    ],
+    "win": {
+      "target": [
+        { "target": "portable" },
+        { "target": "nsis" }
+      ]
+    },
+    "portable": {
+      "artifactName": "40K-PAL-${version}-portable.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": false,
+      "artifactName": "40K-PAL-${version}-setup.${ext}"
+    },
+    "mac": {
+      "target": ["dmg", "zip"],
+      "category": "public.app-category.games",
+      "artifactName": "40K-PAL-${version}-${arch}.${ext}"
+    },
+    "linux": {
+      "target": ["AppImage"],
+      "category": "Game",
+      "artifactName": "40K-PAL-${version}-${arch}.${ext}"
+    }
+  }
+}
