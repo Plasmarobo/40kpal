@@ -17,10 +17,45 @@ and the presentation language of a Games Workshop datasheet.
 
 ---
 
+## Repository layout
+
+This is a monorepo of related Warhammer 40,000 tools that share one engine and one
+rules database.
+
+```
+apps/pal/          40K PAL — roster checklist, reminder cards, and the game tracker
+apps/crusade/      Crusade tracker & builder
+apps/horde/        Horde Mode virtual decks
+apps/organizer/    Model/print library organizer (Python + Flask)
+packages/core/     engine, rules database, sync, modal, utilities
+packages/data/     copyright-safe rules seed, split by edition (10e/, 11e/, homebrew/)
+packages/ui/       shared stylesheets
+services/relay/    peer sync relay (Node)
+deploy/            container + systemd units for the always-on services
+tools/             build and smoke-test scripts
+```
+
+### No build step — on purpose
+
+There is no bundler. Every browser module attaches to the `window.Pal` global and each
+app's `index.html` lists its scripts in dependency order, mixing app-local files with
+`../../packages/...`. That is what keeps the app runnable three ways with no toolchain:
+double-clicked from disk, served statically, or wrapped in Electron. ES modules would
+break the double-click case (`file://` blocks them), so please keep new shared code in
+the same global-attach style.
+
+Because the script list is hand-ordered, a moved file or a bad ordering fails silently
+in a browser. Guard against both:
+
+```sh
+npm run smoke        # replays each app's <script> list and asserts what registered
+```
+
+
 ## Quick start
 
 **Option A — double-click (works offline):**
-Open `index.html` in a modern browser, click **Load roster…** (or drag & drop your
+Open `apps/pal/index.html` in a modern browser, click **Load roster…** (or drag & drop your
 export anywhere on the page), and pick your NewRecruit `.json` / BattleScribe
 `.ros` / `.rosz` file.
 
@@ -29,7 +64,7 @@ export anywhere on the page), and pick your NewRecruit `.json` / BattleScribe
 ```powershell
 cd 40kpal
 python -m http.server 8099
-# then browse to http://localhost:8099/
+# then browse to http://localhost:8099/apps/pal/
 ```
 
 A sample roster (`GottaBlast.json`, a 2000-pt Dark Angels Gladius Task Force) is
@@ -44,7 +79,7 @@ included so you can try everything immediately.
 
 ## Desktop app (one-click, offline)
 
-Prefer a real app over opening `index.html`? Grab a standalone build from the repo's
+Prefer a real app over opening `apps/pal/index.html`? Grab a standalone build from the repo's
 **[Releases](https://github.com/Plasmarobo/40kpal/releases)** page:
 
 | OS | Download | Run |

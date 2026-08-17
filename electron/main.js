@@ -7,7 +7,10 @@ const { app, BrowserWindow, protocol, shell, Menu } = require('electron');
 const path = require('node:path');
 const fs = require('node:fs');
 
-const APP_ROOT = path.join(__dirname, '..'); // folder containing index.html, css/, js/, GottaBlast.json
+// Monorepo root. apps/ and packages/ are both served from here, so an app page
+// can reference shared code as ../../packages/... exactly as it does over http.
+const APP_ROOT = path.join(__dirname, '..');
+const ENTRY = '/apps/pal/index.html';
 
 protocol.registerSchemesAsPrivileged([
   { scheme: 'app', privileges: { standard: true, secure: true, supportFetchAPI: true, stream: true } }
@@ -26,7 +29,7 @@ function resolveAppFile(requestUrl) {
   let pathname;
   try { pathname = decodeURIComponent(new URL(requestUrl).pathname); }
   catch (e) { return null; }
-  if (!pathname || pathname === '/') pathname = '/index.html';
+  if (!pathname || pathname === '/') pathname = ENTRY;
   const resolved = path.normalize(path.join(APP_ROOT, pathname));
   // prevent directory traversal outside the app root
   if (resolved !== APP_ROOT && !resolved.startsWith(APP_ROOT + path.sep)) return null;
@@ -44,7 +47,7 @@ function createWindow() {
     autoHideMenuBar: true,
     webPreferences: { contextIsolation: true, nodeIntegration: false }
   });
-  win.loadURL('app://local/index.html');
+  win.loadURL('app://local' + ENTRY);
   // open any external links in the user's real browser, not inside the app
   win.webContents.setWindowOpenHandler(function (details) {
     if (/^https?:/i.test(details.url)) shell.openExternal(details.url);

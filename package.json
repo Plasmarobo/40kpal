@@ -2,7 +2,7 @@
   "name": "fortykpal",
   "productName": "40K PAL",
   "version": "1.0.1",
-  "description": "Warhammer 40,000 10th edition battle companion — turn-by-turn checklist and printable reminder cards.",
+  "description": "Warhammer 40,000 10th edition battle companion \u2014 turn-by-turn checklist and printable reminder cards.",
   "private": true,
   "author": {
     "name": "plasmarobo"
@@ -12,7 +12,8 @@
   "scripts": {
     "start": "electron .",
     "dist": "electron-builder",
-    "dist:dir": "electron-builder --dir"
+    "dist:dir": "electron-builder --dir",
+    "smoke": "node tools/smoke-load.js"
   },
   "devDependencies": {
     "electron": "^31.7.6",
@@ -29,12 +30,9 @@
     },
     "files": [
       "electron/**",
-      "index.html",
-      "css/**",
-      "js/**",
-      "data/**",
-      "server/**",
-      "GottaBlast.json",
+      "apps/**",
+      "packages/**",
+      "services/**",
       "README.md"
     ],
     "win": {

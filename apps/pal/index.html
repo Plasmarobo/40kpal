@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>40K PAL — Battle Companion</title>
 <link rel="stylesheet" href="css/app.css">
-<link rel="stylesheet" href="css/print.css">
+<link rel="stylesheet" href="../../packages/ui/print.css">
 <style id="pageStyle">@page { size: Letter; margin: 10mm; }</style>
 </head>
 <body class="paper-letter dens-compact">
@@ -143,8 +143,8 @@
 <div id="dropOverlay" class="drop-overlay no-print"><div class="drop-overlay__msg">Drop roster to load</div></div>
 <div id="toast" class="toast no-print" role="status" aria-live="polite"></div>
 
-<script src="js/util.js"></script>
-<script src="js/unzip.js"></script>
+<script src="../../packages/core/util.js"></script>
+<script src="../../packages/core/unzip.js"></script>
 <script src="js/parser.js"></script>
 <script src="js/reminders.js"></script>
 <script src="js/overlay.js"></script>
@@ -152,16 +152,16 @@
 <script src="js/checklist.js"></script>
 <script src="js/editor.js"></script>
 <!-- Play Mode: rules database engine, then its (copyright-safe) seed data, then UI -->
-<script src="js/rulesdb.js"></script>
-<script src="data/editions.js"></script>
-<script src="data/seasons.js"></script>
-<script src="data/missions.js"></script>
-<script src="data/secondaries.js"></script>
-<script src="data/extras.js"></script>
-<script src="data/detachments.js"></script>
-<script src="js/engine.js"></script>
-<script src="js/sync.js"></script>
-<script src="js/modal.js"></script>
+<script src="../../packages/core/rulesdb.js"></script>
+<script src="../../packages/data/10e/editions.js"></script>
+<script src="../../packages/data/10e/seasons.js"></script>
+<script src="../../packages/data/10e/missions.js"></script>
+<script src="../../packages/data/10e/secondaries.js"></script>
+<script src="../../packages/data/10e/extras.js"></script>
+<script src="../../packages/data/10e/detachments.js"></script>
+<script src="../../packages/core/engine.js"></script>
+<script src="../../packages/core/sync.js"></script>
+<script src="../../packages/core/modal.js"></script>
 <script src="js/clock.js"></script>
 <script src="js/gametrack.js"></script>
 <script src="js/gameshell.js"></script>
