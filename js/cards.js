@@ -111,7 +111,8 @@ window.Pal = window.Pal || {};
     return '<div class="sect__head">' + esc(title) + c + '</div>';
   }
   function weaponRow(w, extraKw, source) {
-    var nm = esc(w.name) + (w.mode ? ' <span class="mode">\u2013 ' + esc(w.mode) + '</span>' : '');
+    var cnt = (w.count && w.count > 1) ? '<span class="wpn__count">' + w.count + '\u00d7</span> ' : '';
+    var nm = cnt + esc(w.name) + (w.mode ? ' <span class="mode">\u2013 ' + esc(w.mode) + '</span>' : '');
     if (source) nm = '<span class="prov">' + nm + '<span class="enh-src">' + esc(source) + '</span></span>';
     var cells = [w.range, w.a, w.skill, w.s, w.ap, w.d].map(function (v) {
       return '<span>' + esc(v || '\u2013') + '</span>';

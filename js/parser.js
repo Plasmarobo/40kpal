@@ -136,8 +136,35 @@ window.Pal = window.Pal || {};
       range: g(c, 'Range'), a: g(c, 'A'),
       skill: kind === 'melee' ? g(c, 'WS') : g(c, 'BS'),
       s: g(c, 'S'), ap: g(c, 'AP'), d: g(c, 'D'),
-      keywords: g(c, 'Keywords')
+      keywords: g(c, 'Keywords'), count: 1
     };
+  }
+  function weaponSig(w) {
+    return [w.kind, w.name, w.mode, w.range, w.a, w.skill, w.s, w.ap, w.d].join('|');
+  }
+  // Walk the selection subtree and tally how many of each weapon the unit carries.
+  // Each weapon-bearing selection stores its own absolute count in `number`
+  // (NewRecruit propagates the model count to the leaf, e.g. Bolt Rifle x8 under
+  // an 8-model group; Flamestorm Cannon x2 on a single Land Raider). Weapons with
+  // an identical profile across different models are summed. Returns ordered
+  // [{ kind, w }] preserving first-seen (depth-first) order.
+  function collectWeapons(A, s, exclude) {
+    var order = [], seen = {};
+    (function visit(sel) {
+      if (exclude && exclude.indexOf(sel) >= 0) return;
+      var n = parseInt(A.attr(sel, 'number'), 10); if (!(n > 0)) n = 1;
+      A.profiles(sel).forEach(function (p) {
+        var t = A.pType(p) || '';
+        var kind = /melee weapons/i.test(t) ? 'melee' : (/ranged weapons/i.test(t) ? 'ranged' : null);
+        if (!kind) return;
+        var w = buildWeapon({ name: A.pName(p) || '', chars: A.chars(p) }, kind);
+        var sig = weaponSig(w);
+        if (seen[sig]) { seen[sig].count += n; }
+        else { w.count = n; seen[sig] = w; order.push({ kind: kind, w: w }); }
+      });
+      A.selections(sel).forEach(visit);
+    })(s);
+    return order;
   }
 
   function buildUnit(A, s, profs, exclude) {
@@ -173,15 +200,8 @@ window.Pal = window.Pal || {};
       if (!sseen[sig]) { sseen[sig] = 1; unit.statlines.push(sl); }
     });
 
-    // weapons (dedup)
-    var wseen = {};
-    profs.forEach(function (p) {
-      var t = p.type || '', kind = /melee weapons/i.test(t) ? 'melee' : (/ranged weapons/i.test(t) ? 'ranged' : null);
-      if (!kind) return;
-      var w = buildWeapon(p, kind);
-      var sig = [kind, w.name, w.mode, w.range, w.a, w.skill, w.s, w.ap, w.d].join('|');
-      if (!wseen[sig]) { wseen[sig] = 1; unit.weapons[kind].push(w); }
-    });
+    // weapons (tallied with per-weapon counts; respects excluded leader subtrees)
+    collectWeapons(A, s, exclude).forEach(function (e) { unit.weapons[e.kind].push(e.w); });
 
     // abilities (special-case invuln / leader / damaged / conferred)
     var aseen = {};

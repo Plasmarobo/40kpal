@@ -66,6 +66,10 @@ app.whenReady().then(function () {
   Menu.setApplicationMenu(null);
   createWindow();
 
+  // Auto-start the LAN relay in-process so the desktop app can host a shared game
+  // with no extra steps. Optional + non-fatal: if the port is busy it just logs.
+  try { require('../server/relay.js'); } catch (e) { console.warn('relay not started:', e && e.message); }
+
   app.on('activate', function () {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
   });

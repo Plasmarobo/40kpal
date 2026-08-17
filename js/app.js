@@ -80,6 +80,7 @@
     state.checkState = {};
     renderSummary();
     renderAttachBar();
+    if (Pal.units) Pal.units.cacheRoster(roster);
     refreshAll();
   }
 
@@ -146,6 +147,28 @@
   /* ---------- wiring ---------- */
   function init() {
     Pal.overlay.load();
+
+    // Play Mode (beta) — each subsystem is isolated so a failure can never break
+    // core navigation/wiring (which is attached below).
+    function safe(label, fn) { try { fn(); } catch (e) { console.error('[play init] ' + label + ' failed:', e); } }
+    safe('rulesdb', function () { if (Pal.rulesdb) { Pal.rulesdb.init(); if (Pal.play) Pal.play.render($('playRoot')); } });
+    safe('engine', function () {
+      if (Pal.engine) Pal.engine.init({
+        seats: { attacker: { cp: 0, vp: 0 }, defender: { cp: 0, vp: 0 } },
+        game: { started: false, firstSeat: 'attacker', round: 1, active: 'attacker', phase: 'command', over: false, mission: { primary: null, deployment: null, twist: null }, config: { secondaries: 'tactical', twists: true, gambits: true, secret: false, misery: false, challenger: false } },
+        scoring: { attacker: { fixed: [null, null], hand: [] }, defender: { fixed: [null, null], hand: [] } },
+        detachment: { attacker: null, defender: null },
+        tracks: { misery: { level: 0 }, challenger: { attacker: [], defender: [] }, secret: { attacker: { set: false, revealed: false, text: '' }, defender: { set: false, revealed: false, text: '' } } }
+      });
+    });
+    safe('clock', function () { if (Pal.clock) Pal.clock.init($('clockRoot')); });
+    safe('gametrack', function () { if (Pal.gametrack) Pal.gametrack.init($('trackRoot')); });
+    safe('gameshell', function () { if (Pal.gameshell) Pal.gameshell.init($('shellRoot')); });
+    safe('units', function () { if (Pal.units) Pal.units.init($('unitsRoot')); });
+    safe('scoring', function () { if (Pal.scoring) Pal.scoring.init($('scoreRoot')); });
+    safe('tracks', function () { if (Pal.tracks) Pal.tracks.init($('tracksRoot')); });
+    safe('sync', function () { if (Pal.sync) Pal.sync.init(); });
+    safe('syncui', function () { if (Pal.syncui) Pal.syncui.init($('syncRoot')); });
 
     $('tabs').addEventListener('click', function (e) {
       var b = e.target.closest('.tab'); if (b) activateTab(b.getAttribute('data-tab'));

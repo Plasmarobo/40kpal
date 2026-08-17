@@ -31,6 +31,7 @@
 <nav class="tabs no-print" id="tabs" role="tablist">
   <button class="tab is-active" data-tab="checklist" role="tab">Checklist&nbsp;&amp;&nbsp;Flow</button>
   <button class="tab" data-tab="cards" role="tab">Cards</button>
+  <button class="tab" data-tab="play" role="tab">Play&nbsp;(beta)</button>
   <button class="tab" data-tab="editor" role="tab">Rules&nbsp;Editor</button>
   <button class="tab" data-tab="about" role="tab">Help</button>
 </nav>
@@ -74,6 +75,20 @@
     <div id="attachBar" class="attach-bar no-print"></div>
     <div id="cardsRoot" class="cards-root">
       <p class="empty-state no-print">Load a roster to generate printable cards.</p>
+    </div>
+  </section>
+
+  <!-- PLAY (beta): rules-database browser + ruleset import/export -->
+  <section id="tab-play" class="tab-panel" role="tabpanel">
+    <div id="syncRoot" class="sync-root no-print"></div>
+    <div id="shellRoot" class="shell-root no-print"></div>
+    <div id="unitsRoot" class="units-root no-print"></div>
+    <div id="scoreRoot" class="score-root no-print"></div>
+    <div id="tracksRoot" class="tracks-root no-print"></div>
+    <div id="clockRoot" class="clock-root no-print"></div>
+    <div id="trackRoot" class="track-root no-print"></div>
+    <div id="playRoot" class="play-root">
+      <p class="empty-state no-print">Loading rules database&hellip;</p>
     </div>
   </section>
 
@@ -136,6 +151,25 @@
 <script src="js/cards.js"></script>
 <script src="js/checklist.js"></script>
 <script src="js/editor.js"></script>
+<!-- Play Mode: rules database engine, then its (copyright-safe) seed data, then UI -->
+<script src="js/rulesdb.js"></script>
+<script src="data/editions.js"></script>
+<script src="data/seasons.js"></script>
+<script src="data/missions.js"></script>
+<script src="data/secondaries.js"></script>
+<script src="data/extras.js"></script>
+<script src="data/detachments.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/sync.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/clock.js"></script>
+<script src="js/gametrack.js"></script>
+<script src="js/gameshell.js"></script>
+<script src="js/units.js"></script>
+<script src="js/scoring.js"></script>
+<script src="js/tracks.js"></script>
+<script src="js/syncui.js"></script>
+<script src="js/play.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>
