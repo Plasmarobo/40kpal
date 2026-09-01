@@ -22,6 +22,7 @@ window.Pal = window.Pal || {};
 
   // Display order + labels. Types without a season still render (edition-scoped).
   var SECTIONS = [
+    { type: 'disposition', label: 'Force Dispositions' },
     { type: 'primary', label: 'Primary Missions' },
     { type: 'deployment', label: 'Deployments' },
     { type: 'secondary', label: 'Secondary Missions' },
@@ -69,6 +70,16 @@ window.Pal = window.Pal || {};
       list.map(entryHtml).join('') + '</section>';
   }
 
+  function remoteStatusHtml() {
+    if (!Pal.remotedb) return '';
+    var st = Pal.remotedb.status();
+    var label = st
+      ? 'Rules updated ' + esc(String(st.fetchedAt).slice(0, 10)) + ' (' + st.entryCount + ' entries)'
+      : 'No rules update fetched yet \u2014 using the bundled seed';
+    return '<span class="pl-remote" id="plRemoteStatus">' + label + '</span>' +
+      '<button class="btn btn--ghost btn--xs" id="plFetch" type="button">\u21bb Check for rules updates</button>';
+  }
+
   function controlsHtml() {
     var seasons = DB.seasons();
     var active = DB.activeSeason();
@@ -79,6 +90,7 @@ window.Pal = window.Pal || {};
       '<label class="ctl">Season <select id="plSeason">' + opts + '</select></label>' +
       '<span class="pl-sig" title="Both clients must match this to share a game">ruleset&nbsp;' +
         '<code id="plSig">' + esc(DB.signature()) + '</code></span>' +
+      remoteStatusHtml() +
       '<span class="pl-spacer"></span>' +
       '<button class="btn btn--ghost btn--xs" id="plImpMech" type="button">Import mechanics\u2026</button>' +
       '<button class="btn btn--ghost btn--xs" id="plExpMech" type="button">Export mechanics</button>' +
@@ -124,6 +136,19 @@ window.Pal = window.Pal || {};
     container.querySelector('#plExpText').addEventListener('click', function () {
       download('pal-textpack.json', DB.exportText()); U.toast('Exported your text pack (local wording)');
     });
+    var fetchBtn = container.querySelector('#plFetch');
+    if (fetchBtn) {
+      fetchBtn.addEventListener('click', function () {
+        fetchBtn.disabled = true; fetchBtn.textContent = 'Checking…';
+        Pal.remotedb.fetchNow().then(function (st) {
+          U.toast('Rules updated — ' + st.entryCount + ' entries');
+          render(container);
+        }).catch(function (err) {
+          U.toast('Couldn’t fetch rules update: ' + err.message, true);
+          fetchBtn.disabled = false; fetchBtn.textContent = '↻ Check for rules updates';
+        });
+      });
+    }
     container.querySelector('#plImpMech').addEventListener('click', function () { pendingImport = 'mechanics'; fileInput.click(); });
     container.querySelector('#plImpText').addEventListener('click', function () { pendingImport = 'text'; fileInput.click(); });
     fileInput.addEventListener('change', function () {

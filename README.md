@@ -1,7 +1,8 @@
 # 40K PAL — Battle Companion
 
 A local, no-install web app that turns a **NewRecruit** / **BattleScribe** roster
-export into two things for *Warhammer 40,000* (10th edition):
+export into two things for *Warhammer 40,000* (11th edition by default; 10th edition
+data is still bundled and selectable):
 
 1. **Checklist & Flow** — a turn-by-turn list of the triggers your army actually
    cares about (Oath of Moment, the Gladius **Combat Doctrines** choice, “at the
@@ -131,6 +132,32 @@ NewRecruit exports don’t always include stratagems or enhancement text. The
 Everything you add is saved in **your browser only** (localStorage). Use
 **Export notes** / **Import notes** to move your edits between machines or back
 them up as JSON.
+
+---
+
+## Updating the rules database (missions, secondaries, detachments…)
+
+`packages/data/<edition>/*.js` is the copyright-safe seed (names + original-worded
+summaries; official card text is never bundled — see [Filling the gaps](#filling-the-gaps-rules-editor)
+and the header comment in `packages/core/rulesdb.js`). It ships with every build, so
+the app works fully offline with no setup.
+
+On top of that, the **Play** tab has a **"Check for rules updates"** button
+(`packages/core/remotedb.js`) that fetches a small JSON *mechanics pack* — the same
+format `Export mechanics` produces — from this repo's `main` branch and merges it in.
+It only runs when you click it (never automatically, and never a background poll,
+to keep the app's no-analytics/local-first stance), and whatever it last fetched is
+cached in this browser's `localStorage`, so an install stays updated across sessions
+without hitting the network again until you check.
+
+To publish an update: edit the seed files, then
+
+```sh
+npm run build:remote-pack   # regenerates packages/data/remote/mechanics-pack.json
+git add packages/data && git commit -m "..." && git push
+```
+
+Every existing install can then pull it in with one click, without a new release.
 
 ---
 

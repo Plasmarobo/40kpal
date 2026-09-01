@@ -19,7 +19,7 @@
     },
     {
       type: 'season', id: 'pariah-nexus', name: 'Pariah Nexus', edition: '10e',
-      released: '2024-02', deck: 'pariah-nexus', isDefault: true,
+      released: '2024-02', deck: 'pariah-nexus', isDefault: false,
       summary: 'Current matched-play season. Roll a primary mission, a deployment, and a ' +
         'mission rule each game; Fixed or Tactical secondaries with Gambit cards from round 4.',
       text: null,

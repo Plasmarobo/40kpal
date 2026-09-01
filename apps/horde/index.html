@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Horde Mode Command Deck</title>
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<div class="wrap">
+  <div class="masthead">
+    <h1>Horde Mode Command Deck</h1>
+    <span class="sub"><a href="../pal/index.html">&larr; 40K PAL</a> &middot; Warhammer 40,000 &middot; Horde Mode v1.0</span>
+  </div>
+
+  <div class="hud">
+    <div class="gauge">
+      <div><div class="lab">Battle<br>round</div></div>
+      <div class="val" id="g-round">1</div>
+      <div class="stepper">
+        <button class="btn sq" id="round-dn" aria-label="Previous battle round">&minus;</button>
+        <button class="btn sq" id="round-up" aria-label="Next battle round">+</button>
+      </div>
+    </div>
+    <div class="gauge">
+      <div class="lab">Spawn<br>modifier</div>
+      <div class="val" id="g-mod">+0</div>
+    </div>
+    <div class="gauge">
+      <div class="lab">Misery<br>this round</div>
+      <div class="val" id="g-misery">0</div>
+    </div>
+    <div class="gauge">
+      <div class="lab">Players</div>
+      <div class="seg" id="seg-players">
+        <button data-p="1" type="button">1</button>
+        <button data-p="2" type="button">2</button>
+        <button data-p="3" type="button">3</button>
+        <button data-p="4" type="button">4</button>
+      </div>
+    </div>
+    <div class="gauge">
+      <div class="lab">Supply<br>points</div>
+      <div class="spchips" id="g-sp"></div>
+    </div>
+    <div class="spacer"></div>
+    <div class="gauge">
+      <button class="btn" id="new-game">New game</button>
+    </div>
+  </div>
+
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="misery" aria-selected="true">Misery <span class="cnt" id="t-misery"></span></button>
+    <button role="tab" data-tab="secondary" aria-selected="false">Secondary <span class="cnt" id="t-secondary"></span></button>
+    <button role="tab" data-tab="secret" aria-selected="false">Secret objectives <span class="cnt" id="t-secret"></span></button>
+    <button role="tab" data-tab="spawn" aria-selected="false">Spawn tables</button>
+    <button role="tab" data-tab="resupply" aria-selected="false">Resupply</button>
+  </div>
+
+  <!-- MISERY -->
+  <section class="panel" id="p-misery" style="--accent:var(--oxide)">
+    <div class="deckbar">
+      <button class="btn pri" id="m-round">Draw for round <span id="m-round-n">1</span></button>
+      <button class="btn" id="m-one">Draw 1 more</button>
+      <button class="btn" id="m-clear">Discard all active</button>
+      <span class="pile">Deck <b id="m-deck">0</b></span>
+      <span class="pile">Discard <b id="m-disc">0</b></span>
+      <button class="btn tiny" id="m-shuffle">Reshuffle all</button>
+    </div>
+    <p class="hint">Round 1 draws nothing. Round 2&ndash;4 draw 1. Round 5 and beyond draw 3. Drawing for a round discards the cards still active from the last one. The deck reshuffles itself when it runs out.</p>
+    <div class="cards" id="m-active" style="margin-top:18px"></div>
+  </section>
+
+  <!-- SECONDARY -->
+  <section class="panel" id="p-secondary" hidden style="--accent:var(--verd)">
+    <div class="deckbar">
+      <button class="btn pri" id="s-reveal">Reveal mission</button>
+      <button class="btn" id="s-tempt">Tempt Fate &mdash; reveal a 2nd</button>
+      <span class="pile">Deck <b id="s-deck">0</b></span>
+      <span class="pile">Discard <b id="s-disc">0</b></span>
+      <button class="btn tiny" id="s-shuffle">Reshuffle all</button>
+    </div>
+    <p class="hint">One mission per round, two at most when you buy Tempt Fate. Mark each one at the end of the battle round &mdash; use <b>Advanced Tactics</b> on a card to bin it and pull a fresh one.</p>
+    <div class="cards" id="s-active" style="margin-top:18px"></div>
+    <div class="log" id="s-log"></div>
+  </section>
+
+  <!-- SECRET -->
+  <section class="panel" id="p-secret" hidden style="--accent:var(--brass)">
+    <div class="deckbar">
+      <button class="btn pri" id="o-deal">Deal hands</button>
+      <span class="pile">Deck <b id="o-deck">0</b></span>
+      <span class="pile">In hand <b id="o-hand">0</b></span>
+      <label class="pile" style="cursor:pointer; gap:9px">
+        <input type="checkbox" id="o-solo"> Drop Multiplayer cards
+      </label>
+      <button class="btn tiny" id="o-seal-all">Re-seal everything</button>
+      <button class="btn tiny" id="o-reset">Reset deck &amp; hands</button>
+    </div>
+    <p class="hint">Nothing opens by accident: a sealed card asks whose eyes it is for and waits for that player to confirm before it opens, and it stays open until they seal it again. Deal gives every player two to choose from; taking one returns the rest to the deck and reshuffles. <b>Reveal to everyone</b> is the separate, permanent flip for Early Reveal cards and the end of the game.</p>
+    <div class="hands" id="o-hands" style="margin-top:20px"></div>
+  </section>
+
+  <!-- SPAWN -->
+  <section class="panel" id="p-spawn" hidden style="--accent:var(--brass)">
+    <div class="spawnhead">
+      <label class="lab" for="fac" style="font-family:var(--f-mono); font-size:9.5px; letter-spacing:.16em; text-transform:uppercase; color:var(--ink-3)">Horde faction</label>
+      <select class="fac" id="fac"></select>
+      <button class="btn pri" id="roll">Roll 2D6</button>
+      <span class="pile">Round mod <b id="r-auto">+0</b></span>
+      <span class="pile" style="gap:9px">Extra
+        <button class="btn sq" id="adj-dn" aria-label="Lower extra modifier">&minus;</button>
+        <b id="r-adj">0</b>
+        <button class="btn sq" id="adj-up" aria-label="Raise extra modifier">+</button>
+      </span>
+    </div>
+    <div class="rollout" id="rollout" hidden></div>
+    <div class="facrule" id="facrule"></div>
+    <div class="brackets" id="brackets"></div>
+    <div class="notes" id="spawnnotes"></div>
+  </section>
+
+  <!-- RESUPPLY -->
+  <section class="panel" id="p-resupply" hidden style="--accent:var(--brass)">
+    <div class="sptrack" id="sptrack"></div>
+
+    <div class="awardbar">
+      <span class="k">Resupply step &mdash; objective markers the team controls</span>
+      <div class="stepper">
+        <button class="btn sq" id="obj-dn" aria-label="Fewer objective markers">&minus;</button>
+        <span class="pile" style="padding:4px 12px">Markers <b id="obj-n">0</b></span>
+        <button class="btn sq" id="obj-up" aria-label="More objective markers">+</button>
+      </div>
+      <button class="btn pri" id="obj-award">Pay out to every player</button>
+      <span class="k" id="obj-note"></span>
+      <div class="spacer" style="flex:1"></div>
+      <button class="btn tiny" id="sp-undo">Undo last change</button>
+    </div>
+
+    <p class="hint" style="margin-bottom:18px">Pick a player above, then buy straight off the table &mdash; the cost comes out of their pool. Kills are tracked one at a time because only the player who destroyed the Horde unit gets the point.</p>
+
+    <div class="deckbar" id="tagfilter"></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th style="width:70px">Cost</th><th>Purchase</th><th style="width:150px">Tags</th><th style="width:96px">Spend</th></tr></thead>
+        <tbody id="resupply"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <div class="foot">Card text transcribed from 40K Horde Mode Rules v1.0 and the v1.0 Spawn Tables Master &middot; a fan-made community format</div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

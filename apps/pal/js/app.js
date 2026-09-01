@@ -151,7 +151,13 @@
     // Play Mode (beta) — each subsystem is isolated so a failure can never break
     // core navigation/wiring (which is attached below).
     function safe(label, fn) { try { fn(); } catch (e) { console.error('[play init] ' + label + ' failed:', e); } }
-    safe('rulesdb', function () { if (Pal.rulesdb) { Pal.rulesdb.init(); if (Pal.play) Pal.play.render($('playRoot')); } });
+    safe('rulesdb', function () {
+      if (Pal.rulesdb) {
+        if (Pal.remotedb) Pal.remotedb.applyCached(); // re-apply any previously-fetched pack, no network
+        Pal.rulesdb.init();
+        if (Pal.play) Pal.play.render($('playRoot'));
+      }
+    });
     safe('engine', function () {
       if (Pal.engine) Pal.engine.init({
         seats: { attacker: { cp: 0, vp: 0 }, defender: { cp: 0, vp: 0 } },

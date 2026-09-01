@@ -1,0 +1,2089 @@
+{
+  "kind": "pal-mechanics",
+  "v": 1,
+  "generated": "2026-09-01",
+  "edition": "11e",
+  "season": "chapter-approved-2026-27",
+  "signature": "rdb1|77d72463",
+  "entries": [
+    {
+      "type": "edition",
+      "id": "10e",
+      "name": "Warhammer 40,000 — 10th Edition",
+      "released": "2023-06",
+      "isDefault": false,
+      "summary": "Tenth edition core rules. Seasons below pick the mission deck and timing rules. Superseded by 11th edition (data/11e/); kept registered for anyone still playing it.",
+      "version": null,
+      "text": null
+    },
+    {
+      "type": "edition",
+      "id": "11e",
+      "name": "Warhammer 40,000 — 11th Edition",
+      "released": "2026-06",
+      "isDefault": true,
+      "summary": "Eleventh edition core rules. Detachments are now drawn from a shared pool of Detachment Points (2 DP in a 1,000-point game, 3 DP at 2,000, each detachment costing 1-3 DP), so a list can combine several detachments instead of picking exactly one. Missions are no longer drawn independently: each army declares a Force Disposition, and the pairing of both players’ Dispositions determines each side’s Primary Mission (see the season’s mission matrix below).",
+      "effects": [
+        {
+          "kind": "detachmentPoints",
+          "pointsAt1000": 2,
+          "pointsAt2000": 3,
+          "perDetachmentMin": 1,
+          "perDetachmentMax": 3
+        }
+      ],
+      "version": null,
+      "text": null
+    },
+    {
+      "type": "season",
+      "id": "leviathan",
+      "name": "Leviathan",
+      "edition": "10e",
+      "released": "2023-06",
+      "deck": "leviathan",
+      "summary": "First 10th-edition matched-play season. Fixed or Tactical secondaries; primaries scored from the second battle round.",
+      "text": null,
+      "effects": [
+        {
+          "kind": "reserves",
+          "arriveFromTurn": 2,
+          "mustArriveByTurn": 3,
+          "destroyIfNot": true
+        },
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        },
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "season",
+      "id": "pariah-nexus",
+      "name": "Pariah Nexus",
+      "edition": "10e",
+      "released": "2024-02",
+      "deck": "pariah-nexus",
+      "isDefault": false,
+      "summary": "Current matched-play season. Roll a primary mission, a deployment, and a mission rule each game; Fixed or Tactical secondaries with Gambit cards from round 4.",
+      "text": null,
+      "effects": [
+        {
+          "kind": "reserves",
+          "arriveFromTurn": 2,
+          "mustArriveByTurn": 3,
+          "destroyIfNot": true
+        },
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        },
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "season",
+      "id": "chapter-approved-2026-27",
+      "name": "Chapter Approved 2026–27",
+      "edition": "11e",
+      "released": "2026-06",
+      "deck": "chapter-approved-2026-27",
+      "isDefault": true,
+      "summary": "Launch mission deck for 11th edition. Instead of drawing a shared primary, each army declares a Force Disposition; the matrix of both players’ Dispositions produces (often different) Primary Missions for each side. 30 Primary Mission cards, plus 18 Attacker and 18 Defender Secondary Mission cards. Secondaries are no longer mandatory to score, you draw a replacement even with a full hand, and no more than 15 secondary VP may be scored in a single turn.",
+      "text": null,
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        },
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary",
+          "cap": 15
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "crucible-of-battle",
+      "name": "Crucible of Battle",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Deployment map: see the official diagram for zones, no-deploy gap, and objective placement.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "hammer-and-anvil",
+      "name": "Hammer and Anvil",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Deployment map: see the official diagram for zones, no-deploy gap, and objective placement.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "search-and-destroy",
+      "name": "Search and Destroy",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Deployment map: see the official diagram for zones, no-deploy gap, and objective placement.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "sweeping-engagement",
+      "name": "Sweeping Engagement",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Deployment map: see the official diagram for zones, no-deploy gap, and objective placement.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "tipping-point",
+      "name": "Tipping Point",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Deployment map: see the official diagram for zones, no-deploy gap, and objective placement.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "dawn-of-war",
+      "name": "Dawn of War",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Deployment map: see the official diagram for zones, no-deploy gap, and objective placement.",
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "take-and-hold",
+      "name": "Take and Hold",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Hold objective markers; score for objectives you control in your Command phase.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "purge-the-foe",
+      "name": "Purge the Foe",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Score for objectives you control and for controlling more than your opponent.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "scorched-earth",
+      "name": "Scorched Earth",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Hold objectives; later in the game you may burn an objective for points and remove it.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "the-ritual",
+      "name": "The Ritual",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Reveal/empower objectives over the game; score the ones you control.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "linchpin",
+      "name": "Linchpin",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "A central objective is worth more; weight scoring toward holding the middle.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "terraform",
+      "name": "Terraform",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Spend actions to \"terraform\" objectives you hold for bonus scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "burden-of-trust",
+      "name": "Burden of Trust",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Place a special token on an objective each round; score extra for holding that one.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "names-of-the-fallen",
+      "name": "Names of the Fallen",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Score primary plus extra points tied to units destroyed / objectives held.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-battlefield-dominance",
+      "name": "Battlefield Dominance",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "take-and-hold",
+      "vsDisposition": "take-and-hold",
+      "summary": "Take and Hold vs Take and Hold — mirror match — both sides dig in for the same ground; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-determined-acquisition",
+      "name": "Determined Acquisition",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "take-and-hold",
+      "vsDisposition": "disruption",
+      "summary": "Take and Hold vs Disruption — hold ground against an infiltrator; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-immovable-object",
+      "name": "Immovable Object",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "take-and-hold",
+      "vsDisposition": "purge-the-foe",
+      "summary": "Take and Hold vs Purge the Foe — dig in and don’t give an inch to an army built to kill; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-inescapable-dominion",
+      "name": "Inescapable Dominion",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "take-and-hold",
+      "vsDisposition": "priority-assets",
+      "summary": "Take and Hold vs Priority Assets — hold ground while the foe runs actions around you; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-purge-and-secure",
+      "name": "Purge and Secure",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "take-and-hold",
+      "vsDisposition": "reconnaissance",
+      "summary": "Take and Hold vs Reconnaissance — hold the table against a fast, spread-out foe; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-unstoppable-force",
+      "name": "Unstoppable Force",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "purge-the-foe",
+      "vsDisposition": "take-and-hold",
+      "summary": "Purge the Foe vs Take and Hold — break a dug-in defender by destroying it; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-punishment",
+      "name": "Punishment",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "purge-the-foe",
+      "vsDisposition": "disruption",
+      "summary": "Purge the Foe vs Disruption — punish an infiltrator for overextending; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-meatgrinder",
+      "name": "Meatgrinder",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "purge-the-foe",
+      "vsDisposition": "purge-the-foe",
+      "summary": "Purge the Foe vs Purge the Foe — mirror match — whoever kills more, faster, wins the primary; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-destroyer-s-wrath",
+      "name": "Destroyer’s Wrath",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "purge-the-foe",
+      "vsDisposition": "priority-assets",
+      "summary": "Purge the Foe vs Priority Assets — race to destroy units before objective actions complete; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-consecrate",
+      "name": "Consecrate",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "purge-the-foe",
+      "vsDisposition": "reconnaissance",
+      "summary": "Purge the Foe vs Reconnaissance — hunt down a spread-out, mobile foe; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-death-trap",
+      "name": "Death Trap",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "disruption",
+      "vsDisposition": "take-and-hold",
+      "summary": "Disruption vs Take and Hold — slip past a dug-in line to act behind it; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-outmanoeuvre",
+      "name": "Outmanoeuvre",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "disruption",
+      "vsDisposition": "disruption",
+      "summary": "Disruption vs Disruption — mirror match — both sides race for the same actions; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-delaying-action",
+      "name": "Delaying Action",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "disruption",
+      "vsDisposition": "purge-the-foe",
+      "summary": "Disruption vs Purge the Foe — stay alive and finish the job while being hunted; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-locate-and-deny",
+      "name": "Locate and Deny",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "disruption",
+      "vsDisposition": "priority-assets",
+      "summary": "Disruption vs Priority Assets — beat the foe to the actions that matter; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-smoke-and-mirrors",
+      "name": "Smoke and Mirrors",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "disruption",
+      "vsDisposition": "reconnaissance",
+      "summary": "Disruption vs Reconnaissance — out-manoeuvre a foe built for reach and mobility; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-reconnaissance-sweep",
+      "name": "Reconnaissance Sweep",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "reconnaissance",
+      "vsDisposition": "take-and-hold",
+      "summary": "Reconnaissance vs Take and Hold — range across the table against a dug-in defender; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-surveil-the-foe",
+      "name": "Surveil the Foe",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "reconnaissance",
+      "vsDisposition": "disruption",
+      "summary": "Reconnaissance vs Disruption — contest ground against a foe slipping through it; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-triangulation",
+      "name": "Triangulation",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "reconnaissance",
+      "vsDisposition": "purge-the-foe",
+      "summary": "Reconnaissance vs Purge the Foe — stay spread out and mobile against a killing spree; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-search-and-scour",
+      "name": "Search and Scour",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "reconnaissance",
+      "vsDisposition": "priority-assets",
+      "summary": "Reconnaissance vs Priority Assets — range across the table while the foe runs objective actions; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-gather-intel",
+      "name": "Gather Intel",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "reconnaissance",
+      "vsDisposition": "reconnaissance",
+      "summary": "Reconnaissance vs Reconnaissance — mirror match — both sides spread out for reach and contest; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-secure-asset",
+      "name": "Secure Asset",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "priority-assets",
+      "vsDisposition": "take-and-hold",
+      "summary": "Priority Assets vs Take and Hold — run objective actions against a dug-in defender; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-extract-relic",
+      "name": "Extract Relic",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "priority-assets",
+      "vsDisposition": "disruption",
+      "summary": "Priority Assets vs Disruption — complete an extraction action while being infiltrated; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-vital-link",
+      "name": "Vital Link",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "priority-assets",
+      "vsDisposition": "purge-the-foe",
+      "summary": "Priority Assets vs Purge the Foe — you score for controlling central objectives plus placing Operation Markers on them; the Purge the Foe player instead scores for destroying units each turn, with a bonus for out-killing their own total from the round before; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-sabotage",
+      "name": "Sabotage",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "priority-assets",
+      "vsDisposition": "priority-assets",
+      "summary": "Priority Assets vs Priority Assets — mirror match — both sides race to complete the same actions; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-vanguard-operation",
+      "name": "Vanguard Operation",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "disposition": "priority-assets",
+      "vsDisposition": "reconnaissance",
+      "summary": "Priority Assets vs Reconnaissance — run objective actions against a fast, spread-out foe; see the official card for the exact objectives and scoring.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "behind-enemy-lines",
+      "name": "Behind Enemy Lines",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Have units wholly within the enemy deployment zone at end of turn.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "engage-on-all-fronts",
+      "name": "Engage on All Fronts",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Have units in several different table quarters / far apart.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "storm-hostile-objective",
+      "name": "Storm Hostile Objective",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Take control of an objective in the enemy deployment zone.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "secure-no-man-s-land",
+      "name": "Secure No Man’s Land",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Control objectives outside both deployment zones.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "cleanse",
+      "name": "Cleanse",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Perform an action on objectives you control to \"cleanse\" them.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "area-denial",
+      "name": "Area Denial",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Control the centre of the table free of enemy models nearby.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "bring-it-down",
+      "name": "Bring It Down",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Destroy enemy MONSTER / VEHICLE units; bigger ones score more.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "assassination",
+      "name": "Assassination",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Destroy enemy CHARACTER units.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "overwhelming-force",
+      "name": "Overwhelming Force",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Destroy enemy units while they are on an objective.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "sabotage",
+      "name": "Sabotage",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Perform an action near terrain in the enemy half to \"sabotage\" it.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "no-prisoners",
+      "name": "No Prisoners",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Score for the number of enemy models / units destroyed this turn.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "containment",
+      "name": "Containment",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Keep the enemy out of their own no-man’s-land / push them back.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "recover-assets",
+      "name": "Recover Assets",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Perform an action on objectives to recover assets.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "marked-for-death",
+      "name": "Marked for Death",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Destroy a set of enemy units marked at the start of the game.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "defend-stronghold",
+      "name": "Defend Stronghold",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Hold the objective in your own deployment zone.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "cull-the-horde",
+      "name": "Cull the Horde",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Score more for destroying larger enemy units.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "establish-locus",
+      "name": "Establish Locus",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Perform an action on an objective you control to establish a locus.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "extend-battle-lines",
+      "name": "Extend Battle Lines",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Control objectives in your own and in no-man’s-land.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-a-grievous-blow",
+      "name": "A Grievous Blow",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Score for the biggest single unit you destroy this game.",
+      "role": "defender",
+      "fixed": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-a-tempting-target",
+      "name": "A Tempting Target",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Bait a strong enemy unit into a favourable fight or position.",
+      "role": "defender",
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-assassination",
+      "name": "Assassination",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Destroy enemy CHARACTER units.",
+      "role": "defender",
+      "fixed": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-beacon",
+      "name": "Beacon",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Keep a chosen unit alive outside your own deployment zone.",
+      "role": "defender",
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-behind-enemy-lines",
+      "name": "Behind Enemy Lines",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Have units wholly within the enemy deployment zone at end of turn.",
+      "role": "defender",
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-bring-it-down",
+      "name": "Bring it Down",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Destroy enemy MONSTER / VEHICLE units; bigger ones score more.",
+      "role": "defender",
+      "fixed": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-burden-of-trust",
+      "name": "Burden of Trust",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Place a token on an objective each round; score extra for holding that one.",
+      "role": "defender",
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-centre-ground",
+      "name": "Centre Ground",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Control objectives at the centre of the battlefield.",
+      "role": "defender",
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-cleanse",
+      "name": "Cleanse",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Perform an action on objectives you control to \"cleanse\" them.",
+      "role": "defender",
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-defend-stronghold",
+      "name": "Defend Stronghold",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Hold the objective in your own deployment zone.",
+      "role": "defender",
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-display-of-might",
+      "name": "Display of Might",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Have a strong showing of units near the centre of the table.",
+      "role": "defender",
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-engage-on-all-fronts",
+      "name": "Engage on All Fronts",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Have units in several different table quarters at once.",
+      "role": "defender",
+      "fixed": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-forward-position",
+      "name": "Forward Position",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Hold an objective in the enemy’s half of the table.",
+      "role": "defender",
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-no-prisoners",
+      "name": "No Prisoners",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Score for the number of enemy models / units destroyed this turn.",
+      "role": "defender",
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-outflank",
+      "name": "Outflank",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Have units near two different table edges at once.",
+      "role": "defender",
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-overwhelming-force",
+      "name": "Overwhelming Force",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Destroy enemy units while they are on an objective.",
+      "role": "defender",
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-plunder",
+      "name": "Plunder",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Take and hold an objective the enemy previously controlled.",
+      "role": "defender",
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-secure-no-man-s-land",
+      "name": "Secure No Man’s Land",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Control objectives outside both deployment zones.",
+      "role": "defender",
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "nodes-of-power",
+      "name": "Nodes of Power",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Objectives can be \"activated\" for extra effect/scoring.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "hidden-supplies",
+      "name": "Hidden Supplies",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Extra one-off supply tokens appear on the battlefield.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "prepared-positions",
+      "name": "Prepared Positions",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Units gain a benefit while stationary / in cover early on.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "smoke-and-mirrors",
+      "name": "Smoke and Mirrors",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Visibility / targeting is restricted in some way this game.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "chilling-rain",
+      "name": "Chilling Rain",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "A board-wide modifier dampens advances or charges.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "supply-drop",
+      "name": "Supply Drop",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "A roaming objective / supply point moves or is contested.",
+      "version": null
+    },
+    {
+      "type": "gambit",
+      "id": "hold-the-line",
+      "name": "Hold the Line",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "High-risk end-game gambit: big payoff for holding ground in the final rounds.",
+      "scoring": {
+        "when": "end",
+        "fromRound": 5
+      },
+      "version": null
+    },
+    {
+      "type": "gambit",
+      "id": "decisive-push",
+      "name": "Decisive Push",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "High-risk end-game gambit rewarding an aggressive late push.",
+      "scoring": {
+        "when": "end",
+        "fromRound": 5
+      },
+      "version": null
+    },
+    {
+      "type": "gambit",
+      "id": "last-stand",
+      "name": "Last Stand",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "High-risk end-game gambit scored on surviving / contesting at game end.",
+      "scoring": {
+        "when": "end",
+        "fromRound": 5
+      },
+      "version": null
+    },
+    {
+      "type": "misery",
+      "id": "misery-track",
+      "name": "Misery Track (Horde mode)",
+      "seed": true,
+      "text": null,
+      "summary": "Horde-mode escalation track. Raise the level as the game intensifies; each tier applies a stronger effect.",
+      "tiers": [
+        {
+          "level": 0,
+          "name": "Calm Before",
+          "effect": "No extra pressure yet — prepare your lines."
+        },
+        {
+          "level": 1,
+          "name": "First Stirrings",
+          "effect": "A small wave arrives from a board edge each round."
+        },
+        {
+          "level": 2,
+          "name": "Gathering Swarm",
+          "effect": "Waves grow; a roaming board hazard becomes active."
+        },
+        {
+          "level": 3,
+          "name": "Full Onslaught",
+          "effect": "Large waves; the horde begins contesting objectives."
+        },
+        {
+          "level": 4,
+          "name": "Overrun",
+          "effect": "Relentless assault; reinforcement timers shorten."
+        },
+        {
+          "level": 5,
+          "name": "Last Stand",
+          "effect": "Final surge — simply surviving is a victory."
+        }
+      ],
+      "effects": [],
+      "version": null
+    },
+    {
+      "type": "challenger",
+      "id": "challenger-deck",
+      "name": "Challenger Deck",
+      "seed": true,
+      "text": null,
+      "summary": "Optional challenge cards drawn for handicap / bonus objectives. Add individual cards locally.",
+      "version": null
+    },
+    {
+      "type": "secret",
+      "id": "secret-objectives",
+      "name": "Secret Objectives",
+      "seed": true,
+      "text": null,
+      "summary": "Hidden per-player objective revealed at game end. Add the pool locally.",
+      "scoring": {
+        "when": "end",
+        "fromRound": 5,
+        "hidden": true
+      },
+      "version": null
+    },
+    {
+      "type": "detachment",
+      "id": "example-detachment",
+      "name": "Example Detachment (schema demo)",
+      "edition": "10e",
+      "seed": true,
+      "text": null,
+      "summary": "Demonstrates effect kinds: grant a token resource to a keyword subset, and a conditional stat modifier. Replace with real detachment data later.",
+      "effects": [
+        {
+          "kind": "grantResource",
+          "toKeyword": "Infantry",
+          "resource": {
+            "id": "cmd-token",
+            "name": "Command Token",
+            "per": "unit",
+            "base": 1
+          }
+        },
+        {
+          "kind": "modifyStat",
+          "toKeyword": "Adeptus Astartes",
+          "stat": "WS",
+          "op": "+",
+          "value": 1,
+          "when": "while the unit is below Starting Strength"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "detachment",
+      "id": "example-detachment-11e",
+      "name": "Example Detachment (schema demo)",
+      "edition": "11e",
+      "seed": true,
+      "text": null,
+      "cost": 1,
+      "summary": "Demonstrates the 11e detachment shape: a Detachment Point cost, plus the same effect kinds as 10e (grant a token resource to a keyword subset; a conditional stat modifier). Replace with real per-faction detachment data later.",
+      "effects": [
+        {
+          "kind": "grantResource",
+          "toKeyword": "Infantry",
+          "resource": {
+            "id": "cmd-token",
+            "name": "Command Token",
+            "per": "unit",
+            "base": 1
+          }
+        },
+        {
+          "kind": "modifyStat",
+          "toKeyword": "Adeptus Astartes",
+          "stat": "WS",
+          "op": "+",
+          "value": 1,
+          "when": "while the unit is below Starting Strength"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "disposition",
+      "id": "e11-take-and-hold",
+      "name": "Take and Hold",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Board control: claim objectives and hold ground across the table.",
+      "version": null
+    },
+    {
+      "type": "disposition",
+      "id": "e11-purge-the-foe",
+      "name": "Purge the Foe",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Attrition: hunt down and destroy enemy units wherever they stand.",
+      "version": null
+    },
+    {
+      "type": "disposition",
+      "id": "e11-disruption",
+      "name": "Disruption",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Infiltration: push fast, resilient units into the enemy’s own territory to act.",
+      "version": null
+    },
+    {
+      "type": "disposition",
+      "id": "e11-reconnaissance",
+      "name": "Reconnaissance",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Mobility and reach: contest ground across the whole table rather than a fixed line.",
+      "version": null
+    },
+    {
+      "type": "disposition",
+      "id": "e11-priority-assets",
+      "name": "Priority Assets",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Objective actions: perform actions at key locations while still holding ground.",
+      "version": null
+    }
+  ],
+  "overrides": {
+    "edits": {},
+    "pins": {}
+  }
+}

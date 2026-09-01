@@ -440,6 +440,7 @@ body.paper-a4     { --card-w: 140mm; --card-h: 96mm; --card-gap: 4mm; }
 .pl-spacer { flex: 1 1 auto; }
 .pl-sig { font-size: 11.5px; color: var(--ink-dim); }
 .pl-sig code { background: #0a0b0d; padding: .1em .4em; border-radius: 4px; color: var(--gold-2); }
+.pl-remote { font-size: 11.5px; color: var(--ink-dim); }
 .pl-section { margin: 0 0 22px; }
 .pl-section__title { display: flex; align-items: center; gap: 8px;
   font: 600 13px var(--font-body); text-transform: uppercase; letter-spacing: .1em;

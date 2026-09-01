@@ -1,5 +1,7 @@
-/* data/extras.js — twists (mission rules), gambit cards, and the homebrew tracks
-   the user runs (Misery / Horde mode, Challenger cards, Secret Objectives).
+/* data/extras.js — twists (mission rules) and gambit cards for 10e's Pariah Nexus
+   season, plus the homebrew tracks the user runs (Misery / Horde mode, Challenger
+   cards, Secret Objectives). The homebrew tracks carry no `edition` — they are house
+   rules layered on top of whichever edition is active, not tied to 10e specifically.
 
    The homebrew tracks ship as empty-but-typed placeholders: structure only, so the
    Play tab can list and edit them, with the actual wording added locally. Replace or
@@ -42,7 +44,7 @@
   // generic tiers (safe to distribute); swap in your own locally.
   var misery = [{
     type: 'misery', id: 'misery-track', name: 'Misery Track (Horde mode)',
-    edition: '10e', seed: true, text: null,
+    seed: true, text: null,
     summary: 'Horde-mode escalation track. Raise the level as the game intensifies; each ' +
       'tier applies a stronger effect.',
     tiers: [
@@ -59,7 +61,7 @@
   // --- Homebrew: Challenger cards ---
   var challenger = [{
     type: 'challenger', id: 'challenger-deck', name: 'Challenger Deck',
-    edition: '10e', seed: true, text: null,
+    seed: true, text: null,
     summary: 'Optional challenge cards drawn for handicap / bonus objectives. ' +
       'Add individual cards locally.'
   }];
@@ -67,7 +69,7 @@
   // --- Homebrew: Secret Objectives ---
   var secret = [{
     type: 'secret', id: 'secret-objectives', name: 'Secret Objectives',
-    edition: '10e', seed: true, text: null,
+    seed: true, text: null,
     summary: 'Hidden per-player objective revealed at game end. Add the pool locally.',
     scoring: { when: 'end', fromRound: 5, hidden: true }
   }];
