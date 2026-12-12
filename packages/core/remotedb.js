@@ -52,10 +52,22 @@ window.Pal = window.Pal || {};
 
   // Re-apply the last successfully fetched pack, with no network. Safe to call even
   // if nothing has ever been fetched (no-op).
+  //
+  // A cached pack generated before the bundled seed's date is stale: the app has been
+  // updated since that fetch, so applying it would overwrite newer cards with older
+  // ones. Drop it instead and fall back to the bundled seed.
   function applyCached() {
     var rec = readCache();
-    if (rec && rec.pack) Pal.rulesdb.importMechanics(rec.pack);
+    if (rec && rec.pack) {
+      if (isStale(rec.pack)) { try { localStorage.removeItem(CACHE_KEY); } catch (e) { /* ignore */ } return null; }
+      Pal.rulesdb.importMechanics(rec.pack);
+    }
     return status();
+  }
+
+  function isStale(pack) {
+    var seed = Pal.rulesdb.seedDate && Pal.rulesdb.seedDate();
+    return !!(seed && pack && pack.generated && pack.generated < seed);
   }
 
   function sourceUrl() { return (readCache() || {}).source || DEFAULT_SOURCE; }
@@ -71,6 +83,10 @@ window.Pal = window.Pal || {};
     }).then(function (text) {
       var obj = JSON.parse(text);
       if (!obj || obj.kind !== 'pal-mechanics') throw new Error('Not a pal-mechanics pack');
+      if (isStale(obj)) {
+        throw new Error('The published rules (' + obj.generated + ') are older than this app’s bundled ' +
+          'rules (' + Pal.rulesdb.seedDate() + '), so they were not applied');
+      }
       if (!Pal.rulesdb.importMechanics(obj)) throw new Error('Import rejected');
       writeCache({
         source: source, fetchedAt: new Date().toISOString(),

@@ -123,8 +123,11 @@ window.Pal = window.Pal || {};
   }
 
   /* ---------- rendering ---------- */
-  function secOptions(selId) {
-    var list = DB.all('secondary', { season: DB.activeSeason() });
+  // fixedOnly: Fixed play may only pick cards with the Fixed symbol.
+  function secOptions(selId, fixedOnly) {
+    var list = DB.all('secondary', { season: DB.activeSeason() }).filter(function (e) {
+      return !fixedOnly || e.fixedEligible || e.id === selId;
+    });
     return '<option value="">\u2014 choose \u2014</option>' + list.map(function (e) {
       return '<option value="' + esc(e.id) + '"' + (e.id === selId ? ' selected' : '') + '>' + esc(e.name) + '</option>';
     }).join('');
@@ -134,8 +137,8 @@ window.Pal = window.Pal || {};
     if (mode() === 'fixed') {
       var fx = (sc()[seat].fixed) || [null, null];
       return '<div class="sc-setup"><span class="sc-lbl">Fixed secondaries</span>' +
-        '<select data-act="fixed" data-seat="' + seat + '" data-idx="0">' + secOptions(fx[0]) + '</select>' +
-        '<select data-act="fixed" data-seat="' + seat + '" data-idx="1">' + secOptions(fx[1]) + '</select></div>';
+        '<select data-act="fixed" data-seat="' + seat + '" data-idx="0">' + secOptions(fx[0], true) + '</select>' +
+        '<select data-act="fixed" data-seat="' + seat + '" data-idx="1">' + secOptions(fx[1], true) + '</select></div>';
     }
     return '<div class="sc-setup"><span class="sc-lbl">Draw secondary</span>' +
       '<select id="scDraw">' + secOptions(null) + '</select>' +
@@ -215,5 +218,5 @@ window.Pal = window.Pal || {};
     checkWindow();
   }
 
-  Pal.scoring = { init: init };
+  Pal.scoring = { init: init, render: render };
 })(window.Pal);

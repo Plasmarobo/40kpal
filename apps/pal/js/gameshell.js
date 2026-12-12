@@ -46,7 +46,16 @@ window.Pal = window.Pal || {};
   function setMission(kind, id) {
     var ent = id ? DB.get(kind, id) : null;
     var label = 'Set ' + kind + ': ' + (ent ? ent.name : 'none');
-    E.dispatch({ type: 'game.mission', label: label }, function (s) { s.game.mission = s.game.mission || {}; s.game.mission[kind] = id || null; });
+    E.dispatch({ type: 'game.mission', label: label }, function (s) {
+      s.game.mission = s.game.mission || {};
+      s.game.mission[kind] = id || null;
+      // A tournament-pool mission fixes the primary, deployment and (if any) mission rule.
+      if (kind === 'tournament' && ent) {
+        s.game.mission.primary = ent.primary || null;
+        s.game.mission.deployment = ent.deployment || null;
+        s.game.mission.twist = ent.twist || null;
+      }
+    });
   }
   // Per-game feature gates: other panels read state.game.config to show/hide systems.
   function setConfig(key, value) {
@@ -159,6 +168,7 @@ window.Pal = window.Pal || {};
           '<button class="seg__btn' + (first === 'defender' ? ' is-active' : '') + '" data-first="defender" type="button">Defender</button>' +
         '</div></div>' +
       '<div class="gs-setup__missions">' +
+        (DB.all('tournament', { season: DB.activeSeason() }).length ? missionRow('tournament', 'Tournament mission') : '') +
         missionRow('primary', 'Primary') + missionRow('deployment', 'Deployment') + missionRow('twist', 'Mission rule') +
       '</div>' +
       configHtml() +

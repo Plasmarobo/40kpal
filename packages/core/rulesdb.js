@@ -30,8 +30,15 @@
  * ENTRY SHAPE (registered by /data/*.js via Pal.rulesdb.register(entry|entries))
  *   {
  *     type:    'edition'|'season'|'primary'|'secondary'|'twist'|'misery'
- *              |'challenger'|'secret'|'gambit'|'deployment',
- *     id:      stable string, unique within (type).  Errata reuse the same id.
+ *              |'challenger'|'secret'|'gambit'|'deployment'|'disposition'
+ *              |'tournament',
+ *     id:      stable string, unique within (type) ACROSS ALL SEASONS. Card names
+ *              repeat from season to season, so season files prefix their ids
+ *              ('lev-', 'pn-', 'ca25-', 'e11-'). A second registration of an id that
+ *              belongs to a different season or edition is dropped and reported by
+ *              collisions(). Errata reuse the same id.
+ *     legacyId: optional older id for the same card; init() moves local text, edits,
+ *              and pins saved under it onto the new id.
  *     name:    display name (a fact).
  *     edition: edition id this belongs to (omit for type 'edition').
  *     season:  season id, when the entry is season-scoped (missions/secondaries).
@@ -64,6 +71,10 @@ window.Pal = window.Pal || {};
   var local = blankLocal();
   // active selections + version pins
   var prefs = { edition: null, season: null, pins: {} /* "type:id": version */ };
+  // registrations dropped because their id was already taken by another season/edition
+  var collided = [];
+  // newest "checked on" date declared by the bundled data files (see seedDate())
+  var seedAsOf = null;
 
   function blankLocal() { return { text: {}, edits: {} }; }
   function key(type, id) { return type + ':' + id; }
@@ -85,10 +96,28 @@ window.Pal = window.Pal || {};
       e.text = null;                           // mechanics registry holds no text
       var at = -1;
       for (var i = 0; i < arr.length; i++) { if (arr[i].version === e.version) { at = i; break; } }
+      if (at >= 0 && !replace && (arr[at].season !== e.season || arr[at].edition !== e.edition)) {
+        // Same id from a different season: this is the bug that hid a whole season's
+        // cards behind another's. Keep the first one and make the clash visible.
+        collided.push({ key: key(e.type, e.id), kept: arr[at].season || arr[at].edition || '-',
+          dropped: e.season || e.edition || '-' });
+        if (typeof console !== 'undefined') console.warn('[rulesdb] id collision ' + key(e.type, e.id) +
+          ': kept ' + (arr[at].season || arr[at].edition) + ', dropped ' + (e.season || e.edition));
+      }
       if (at >= 0) { if (replace) arr[at] = e; }
       else { arr.push(e); arr.sort(cmpVersion); }
     });
     return Pal.rulesdb;
+  }
+
+  function collisions() { return collided.slice(); }
+
+  // Data files declare the date their content was last checked; the newest wins. A
+  // fetched or cached mechanics pack generated before this date is older than the
+  // bundled seed, so remotedb skips it instead of letting it overwrite newer data.
+  function seedDate(d) {
+    if (d && (!seedAsOf || d > seedAsOf)) seedAsOf = d;
+    return seedAsOf;
   }
 
   // base (null) sorts first; otherwise ascending by version string; stable for ties.
@@ -147,8 +176,10 @@ window.Pal = window.Pal || {};
   function get(type, id) { return resolve(type, id); }
 
   function editions() { return all('edition', { edition: null }); }
+  // Seasons list in release order (oldest first) rather than by name.
   function seasons(editionId) {
-    return all('season', { edition: editionId !== undefined ? editionId : prefs.edition });
+    return all('season', { edition: editionId !== undefined ? editionId : prefs.edition })
+      .sort(function (a, b) { return String(a.released || '').localeCompare(String(b.released || '')); });
   }
 
   /* ---------- active edition / season ---------- */
@@ -287,10 +318,31 @@ window.Pal = window.Pal || {};
   }
   function resetMechanicsOverrides() { local.edits = {}; prefs.pins = {}; saveLocal(); savePrefs(); }
 
+  // Move local text/edits/pins saved under an entry's legacyId onto its current id.
+  // Only fills gaps: anything already saved under the new id wins.
+  function migrateLegacyIds() {
+    var moved = 0;
+    Object.keys(entries).forEach(function (type) {
+      Object.keys(entries[type]).forEach(function (id) {
+        var list = entries[type][id], e = list[list.length - 1];
+        if (!e.legacyId || e.legacyId === id) return;
+        var from = key(type, e.legacyId), to = key(type, id);
+        [local.text, local.edits, prefs.pins].forEach(function (bag) {
+          if (bag[from] != null && bag[to] == null) { bag[to] = bag[from]; delete bag[from]; moved++; }
+        });
+      });
+    });
+    if (moved) { saveLocal(); savePrefs(); }
+    return moved;
+  }
+
   // Called once after all data/*.js have registered. Picks sensible defaults.
   function init() {
     loadPrefs();
     loadLocal();
+    migrateLegacyIds();
+    // A saved season that no longer exists falls back to the default below.
+    if (prefs.season && !pick('season', prefs.season)) prefs.season = null;
     if (!prefs.edition) {
       var eds = editions();
       var def = eds.filter(function (e) { return e.isDefault; })[0] || eds[eds.length - 1];
@@ -308,6 +360,8 @@ window.Pal = window.Pal || {};
   Pal.rulesdb = {
     register: register,
     init: init,
+    collisions: collisions,
+    seedDate: seedDate,
     // queries
     all: all, get: get, ids: ids, resolve: resolve,
     editions: editions, seasons: seasons,
