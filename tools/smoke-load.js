@@ -107,6 +107,30 @@ for (const page of pages) {
       .map(([t, n]) => t + '=' + n);
     console.log('  ok   rulesdb: ' + (counts.join(' ') || '(empty)'));
     if (!(Pal.rulesdb.all('edition') || []).length) { console.log('  FAIL no editions registered'); failures++; }
+
+    // 4. every season actually has its own cards. A season with no primaries is how
+    //    Leviathan went missing: its cards collided with another season's ids.
+    const DB = Pal.rulesdb;
+    (DB.collisions ? DB.collisions() : []).forEach(c => {
+      console.log('  FAIL id collision ' + c.key + ' (kept ' + c.kept + ', dropped ' + c.dropped + ')'); failures++;
+    });
+    DB.editions().forEach(ed => DB.seasons(ed.id).forEach(se => {
+      const n = t => DB.all(t, { edition: ed.id, season: se.id }).filter(e => e.season === se.id).length;
+      const row = ['primary', 'deployment', 'secondary', 'twist', 'gambit', 'secret', 'challenger', 'tournament', 'disposition']
+        .map(t => [t, n(t)]).filter(([, k]) => k > 0).map(([t, k]) => t + '=' + k).join(' ');
+      const ok = n('primary') > 0 && n('secondary') > 0 && n('deployment') > 0;
+      console.log('  ' + (ok ? 'ok  ' : 'FAIL') + ' season ' + se.id + ': ' + (row || '(no cards)'));
+      if (!ok) failures++;
+      // tournament-pool missions must point at cards that exist in the same season
+      DB.all('tournament', { edition: ed.id, season: se.id }).forEach(m => {
+        [['primary', m.primary], ['deployment', m.deployment], ['twist', m.twist]].forEach(([t, id]) => {
+          const hit = id && DB.get(t, id);
+          if (id && (!hit || hit.season !== se.id)) {
+            console.log('  FAIL ' + m.id + ' references missing ' + t + ' ' + id); failures++;
+          }
+        });
+      });
+    }));
   } else { console.log('  FAIL rulesdb.all() missing'); failures++; }
   if (!Pal.engine || typeof Pal.engine.dispatch !== 'function') {
     console.log('  FAIL Pal.engine.dispatch missing'); failures++;

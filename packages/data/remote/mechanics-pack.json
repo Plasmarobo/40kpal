@@ -1,10 +1,10 @@
 {
   "kind": "pal-mechanics",
   "v": 1,
-  "generated": "2026-09-01",
+  "generated": "2026-12-05",
   "edition": "11e",
   "season": "chapter-approved-2026-27",
-  "signature": "rdb1|77d72463",
+  "signature": "rdb1|c61853a8",
   "entries": [
     {
       "type": "edition",
@@ -42,7 +42,8 @@
       "edition": "10e",
       "released": "2023-06",
       "deck": "leviathan",
-      "summary": "First 10th-edition matched-play season. Fixed or Tactical secondaries; primaries scored from the second battle round.",
+      "order": 1,
+      "summary": "The 10th-edition launch deck. Draw a primary, a mission rule and a deployment (or use the 15-mission tournament pool). Secondaries are Fixed (two picked cards) or Tactical (draw two each turn). At the end of round 3 each player can swap their primary for a 30VP Gambit.",
       "text": null,
       "effects": [
         {
@@ -60,6 +61,18 @@
           "kind": "score",
           "phase": "end",
           "appliesTo": "secondary"
+        },
+        {
+          "kind": "vpCap",
+          "primary": 50,
+          "secondary": 40,
+          "battleReady": 10
+        },
+        {
+          "kind": "gambit",
+          "chooseAt": "end-of-round",
+          "round": 3,
+          "abandonsPrimary": true
         }
       ],
       "version": null
@@ -69,10 +82,10 @@
       "id": "pariah-nexus",
       "name": "Pariah Nexus",
       "edition": "10e",
-      "released": "2024-02",
+      "released": "2024-06",
       "deck": "pariah-nexus",
-      "isDefault": false,
-      "summary": "Current matched-play season. Roll a primary mission, a deployment, and a mission rule each game; Fixed or Tactical secondaries with Gambit cards from round 4.",
+      "order": 2,
+      "summary": "Chapter Approved 2024-25. Draw a primary, a mission rule and a deployment (or use the 20-mission tournament pool). Fixed or Tactical secondaries. Gambits are replaced by 20VP Secret Missions: choosing one means no primary VP in round 5 and a 20VP cap on primary.",
       "text": null,
       "effects": [
         {
@@ -90,6 +103,66 @@
           "kind": "score",
           "phase": "end",
           "appliesTo": "secondary"
+        },
+        {
+          "kind": "vpCap",
+          "primary": 50,
+          "secondary": 40,
+          "battleReady": 10
+        },
+        {
+          "kind": "secretMission",
+          "vp": 20,
+          "primaryCap": 20,
+          "noPrimaryInRound": 5
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "season",
+      "id": "chapter-approved-2025-26",
+      "name": "Chapter Approved 2025–26",
+      "edition": "10e",
+      "released": "2025-06",
+      "deck": "chapter-approved-2025-26",
+      "order": 3,
+      "summary": "The last 10th-edition deck. Pick a mission parameter (Incursion, Strike Force or Asymmetric War), then draw a primary and deployment for it, with an optional Twist (or use the 20-mission tournament pool). Fixed or Tactical secondaries. The player who is behind draws Challenger cards, each usable as a 0CP Stratagem or a 3VP mission.",
+      "text": null,
+      "effects": [
+        {
+          "kind": "reserves",
+          "arriveFromTurn": 2,
+          "mustArriveByTurn": 3,
+          "destroyIfNot": true
+        },
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        },
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        },
+        {
+          "kind": "vpCap",
+          "primary": 50,
+          "secondary": 40,
+          "battleReady": 10
+        },
+        {
+          "kind": "missionModes",
+          "modes": [
+            "incursion",
+            "strike-force",
+            "asymmetric-war"
+          ]
+        },
+        {
+          "kind": "challenger",
+          "drawnBy": "trailing-player"
         }
       ],
       "version": null
@@ -102,101 +175,263 @@
       "released": "2026-06",
       "deck": "chapter-approved-2026-27",
       "isDefault": true,
-      "summary": "Launch mission deck for 11th edition. Instead of drawing a shared primary, each army declares a Force Disposition; the matrix of both players’ Dispositions produces (often different) Primary Missions for each side. 30 Primary Mission cards, plus 18 Attacker and 18 Defender Secondary Mission cards. Secondaries are no longer mandatory to score, you draw a replacement even with a full hand, and no more than 15 secondary VP may be scored in a single turn.",
+      "order": 1,
+      "summary": "Mission Deck 2026-27, the 11th-edition launch deck. Instead of drawing a shared primary, each army declares a Force Disposition, and the matrix of both Dispositions gives each side its own Primary Mission (25 missions, two copies of each card). Optional Twist; six deployments with layouts A-C. Each player has an identical 18-card secondary deck, played as two Fixed cards (max 20VP each) or drawn Tactically. Primary and secondary are each capped at 45VP for the game and 15VP per battle round, plus 10VP for a Battle Ready army.",
       "text": null,
       "effects": [
         {
           "kind": "score",
           "phase": "command",
-          "appliesTo": "primary"
+          "appliesTo": "primary",
+          "cap": 15,
+          "capPer": "battle-round"
         },
         {
           "kind": "score",
           "phase": "end",
           "appliesTo": "secondary",
-          "cap": 15
+          "cap": 15,
+          "capPer": "battle-round"
+        },
+        {
+          "kind": "vpCap",
+          "primary": 45,
+          "secondary": 45,
+          "battleReady": 10,
+          "perFixedSecondary": 20
         }
       ],
       "version": null
     },
     {
-      "type": "deployment",
-      "id": "crucible-of-battle",
-      "name": "Crucible of Battle",
+      "type": "primary",
+      "id": "lev-take-and-hold",
+      "name": "Take and Hold",
       "edition": "10e",
-      "season": "pariah-nexus",
+      "season": "leviathan",
       "seed": true,
       "text": null,
-      "summary": "Deployment map: see the official diagram for zones, no-deploy gap, and objective placement.",
-      "version": null
-    },
-    {
-      "type": "deployment",
-      "id": "hammer-and-anvil",
-      "name": "Hammer and Anvil",
-      "edition": "10e",
-      "season": "pariah-nexus",
-      "seed": true,
-      "text": null,
-      "summary": "Deployment map: see the official diagram for zones, no-deploy gap, and objective placement.",
-      "version": null
-    },
-    {
-      "type": "deployment",
-      "id": "search-and-destroy",
-      "name": "Search and Destroy",
-      "edition": "10e",
-      "season": "pariah-nexus",
-      "seed": true,
-      "text": null,
-      "summary": "Deployment map: see the official diagram for zones, no-deploy gap, and objective placement.",
-      "version": null
-    },
-    {
-      "type": "deployment",
-      "id": "sweeping-engagement",
-      "name": "Sweeping Engagement",
-      "edition": "10e",
-      "season": "pariah-nexus",
-      "seed": true,
-      "text": null,
-      "summary": "Deployment map: see the official diagram for zones, no-deploy gap, and objective placement.",
-      "version": null
-    },
-    {
-      "type": "deployment",
-      "id": "tipping-point",
-      "name": "Tipping Point",
-      "edition": "10e",
-      "season": "pariah-nexus",
-      "seed": true,
-      "text": null,
-      "summary": "Deployment map: see the official diagram for zones, no-deploy gap, and objective placement.",
-      "version": null
-    },
-    {
-      "type": "deployment",
-      "id": "dawn-of-war",
-      "name": "Dawn of War",
-      "edition": "10e",
-      "season": "pariah-nexus",
-      "seed": true,
-      "text": null,
-      "summary": "Deployment map: see the official diagram for zones, no-deploy gap, and objective placement.",
+      "summary": "5VP per objective you control (max 15VP a turn).",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end",
+        "perTurnCap": 15
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
       "version": null
     },
     {
       "type": "primary",
-      "id": "take-and-hold",
+      "id": "lev-priority-targets",
+      "name": "Priority Targets",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "5VP per objective you control (max 10VP a turn). At the end of the battle, each player scores another 5VP per objective they hold (max 15VP).",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "command",
+        "perTurnCap": 10,
+        "endOfBattle": true
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "lev-scorched-earth",
+      "name": "Scorched Earth",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "From round 2, a unit can give up shooting and charging to burn an objective you control that it is within 1\" of: the objective is removed at your next Command phase. Score 5VP per objective you control (max 10VP a turn), plus bonus VP at the end of the battle for objectives you burned.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end",
+        "perTurnCap": 10,
+        "endOfBattle": true
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "lev-purge-the-foe",
+      "name": "Purge the Foe",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "In your Command phase: 4VP if you control 1+ objectives, +4VP if you control more than your opponent. At the end of every battle round: 4VP if you destroyed 1+ enemy units that round, +4VP if you destroyed more units than you lost.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "lev-sites-of-power",
+      "name": "Sites of Power",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "No Man’s Land objectives are sites of power. Holding one with a CHARACTER in range at the end of your Command phase empowers it. Score 3VP per objective you control plus 3VP per site you have empowered (max 15VP a turn).",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end",
+        "perTurnCap": 15
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "lev-the-ritual",
+      "name": "The Ritual",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Only the central No Man’s Land objective starts on the table. A unit can give up shooting and charging to raise a new No Man’s Land objective next to it (exactly 9\" from one objective and more than 6\" from the rest). Score 5VP per No Man’s Land objective you control (max 15VP a turn).",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end",
+        "perTurnCap": 15
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "lev-supply-drop",
+      "name": "Supply Drop",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Randomly mark two No Man’s Land objectives Alpha and Omega. Alpha is removed at the start of round 4, and in round 5 every No Man’s Land objective except Omega is removed. Score 5VP per No Man’s Land objective in rounds 2-3, 8VP each in round 4, and 15VP for holding Omega in round 5.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "lev-deploy-servo-skulls",
+      "name": "Deploy Servo-Skulls",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "The starting No Man’s Land objectives are servo-skulls, and whoever controls one can move it up to 6\" at the end of each turn. At the end of each turn, the active player scores per skull 2VP within 12\" of the enemy deployment zone, 5VP within 6\", or 8VP inside it (only the highest applies).",
+      "scoring": {
+        "when": "end",
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "lev-vital-ground",
+      "name": "Vital Ground",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Remove the central No Man’s Land objective. Score 2VP for holding your home objective, 5VP per No Man’s Land objective, and 6VP for holding the enemy’s home objective. Redraw this card if Hidden Supplies is also in play.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "pn-take-and-hold",
+      "legacyId": "take-and-hold",
       "name": "Take and Hold",
       "edition": "10e",
       "season": "pariah-nexus",
       "seed": true,
       "text": null,
-      "summary": "Hold objective markers; score for objectives you control in your Command phase.",
+      "summary": "5VP per objective you control (max 15VP a turn).",
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end",
+        "perTurnCap": 15
       },
       "effects": [
         {
@@ -209,16 +444,18 @@
     },
     {
       "type": "primary",
-      "id": "purge-the-foe",
+      "id": "pn-purge-the-foe",
+      "legacyId": "purge-the-foe",
       "name": "Purge the Foe",
       "edition": "10e",
       "season": "pariah-nexus",
       "seed": true,
       "text": null,
-      "summary": "Score for objectives you control and for controlling more than your opponent.",
+      "summary": "At the end of every battle round: 4VP if you destroyed 1+ enemy units, and from round 2 another 4VP if you destroyed more units than you lost. From round 2, in your Command phase: 4VP for holding 1+ objectives, +4VP for holding more than your opponent.",
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -231,60 +468,19 @@
     },
     {
       "type": "primary",
-      "id": "scorched-earth",
-      "name": "Scorched Earth",
-      "edition": "10e",
-      "season": "pariah-nexus",
-      "seed": true,
-      "text": null,
-      "summary": "Hold objectives; later in the game you may burn an objective for points and remove it.",
-      "scoring": {
-        "when": "command",
-        "fromRound": 2
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "command",
-          "appliesTo": "primary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "primary",
-      "id": "the-ritual",
-      "name": "The Ritual",
-      "edition": "10e",
-      "season": "pariah-nexus",
-      "seed": true,
-      "text": null,
-      "summary": "Reveal/empower objectives over the game; score the ones you control.",
-      "scoring": {
-        "when": "command",
-        "fromRound": 2
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "command",
-          "appliesTo": "primary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "primary",
-      "id": "linchpin",
+      "id": "pn-linchpin",
+      "legacyId": "linchpin",
       "name": "Linchpin",
       "edition": "10e",
       "season": "pariah-nexus",
       "seed": true,
       "text": null,
-      "summary": "A central objective is worth more; weight scoring toward holding the middle.",
+      "summary": "If you don’t hold your home objective, score 3VP per objective you control. If you do, score 3VP for it plus 5VP for each other objective (max 15VP a turn).",
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end",
+        "perTurnCap": 15
       },
       "effects": [
         {
@@ -297,16 +493,91 @@
     },
     {
       "type": "primary",
-      "id": "terraform",
+      "id": "pn-scorched-earth",
+      "legacyId": "scorched-earth",
+      "name": "Scorched Earth",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Burn action (your Shooting phase, from round 2) on an objective you control outside your zone. If you still hold it at the end of your opponent’s next turn, it is removed and you score 5VP (No Man’s Land) or 10VP (enemy deployment zone). Held objectives also score in your Command phase.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "pn-unexploded-ordnance",
+      "legacyId": "unexploded-ordnance",
+      "name": "Unexploded Ordnance",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "The No Man’s Land objectives are Hazards. An action in your Shooting phase lets a unit holding one move it up to 6\". From round 2, at the end of each turn the active player scores for Hazards pushed close to or into the enemy deployment zone.",
+      "scoring": {
+        "when": "end",
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "pn-supply-drop",
+      "legacyId": "supply-drop",
+      "name": "Supply Drop",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Randomly mark two No Man’s Land objectives Alpha and Omega. Alpha is removed at the start of round 4, and in round 5 every No Man’s Land objective except Omega is removed. Score 5VP per No Man’s Land objective in rounds 2-3, 8VP in round 4, and the most for holding Omega in round 5.",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "pn-terraform",
+      "legacyId": "terraform",
       "name": "Terraform",
       "edition": "10e",
       "season": "pariah-nexus",
       "seed": true,
       "text": null,
-      "summary": "Spend actions to \"terraform\" objectives you hold for bonus scoring.",
+      "summary": "Terraform action on objectives outside your zone. It completes if you still hold the objective at the end of your opponent’s next turn. Score 4VP per objective you control plus extra for objectives you have terraformed (max 15VP a turn).",
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end",
+        "perTurnCap": 15
       },
       "effects": [
         {
@@ -319,16 +590,18 @@
     },
     {
       "type": "primary",
-      "id": "burden-of-trust",
+      "id": "pn-burden-of-trust",
+      "legacyId": "burden-of-trust",
       "name": "Burden of Trust",
       "edition": "10e",
       "season": "pariah-nexus",
       "seed": true,
       "text": null,
-      "summary": "Place a special token on an objective each round; score extra for holding that one.",
+      "summary": "Score 4VP per objective you control outside your deployment zone, then assign a guard unit to each objective you hold. At the end of your opponent’s turn, score 2VP for each guard (not Battle-shocked) still on an objective you control.",
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -341,16 +614,386 @@
     },
     {
       "type": "primary",
-      "id": "names-of-the-fallen",
-      "name": "Names of the Fallen",
+      "id": "pn-the-ritual",
+      "legacyId": "the-ritual",
+      "name": "The Ritual",
       "edition": "10e",
       "season": "pariah-nexus",
       "seed": true,
       "text": null,
-      "summary": "Score primary plus extra points tied to units destroyed / objectives held.",
+      "summary": "Only the central No Man’s Land objective starts on the table. The Ritual action raises a new No Man’s Land objective next to your unit (exactly 12\" from another No Man’s Land objective, more than 6\" from the rest). Score 5VP per No Man’s Land objective you control.",
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "ca25-take-and-hold",
+      "name": "Take and Hold",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "5VP per objective you control (max 15VP a turn).",
+      "mode": "standard",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end",
+        "perTurnCap": 15
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "ca25-linchpin",
+      "name": "Linchpin",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "If you don’t hold your home objective, score 3VP per objective you control. If you do, score 3VP for it plus 5VP for each other objective (max 15VP a turn).",
+      "mode": "standard",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end",
+        "perTurnCap": 15
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "ca25-burden-of-trust",
+      "name": "Burden of Trust",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Score 4VP per objective you control outside your deployment zone. At the end of your Command phase, assign a guard unit to each objective you hold. At the end of your opponent’s turn, score 2VP for each guard (not Battle-shocked) still on an objective you control.",
+      "mode": "standard",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "ca25-terraform",
+      "name": "Terraform",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Terraform action on objectives outside your zone, completing at the end of the turn. It flips objectives your opponent terraformed. Score 4VP per objective you control (max 12VP a turn), and at the end of every turn each player scores 1VP per objective they have terraformed.",
+      "mode": "standard",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end",
+        "perTurnCap": 12
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "ca25-purge-the-foe",
+      "name": "Purge the Foe",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "At the end of every battle round: 4VP if you destroyed 1+ enemy units, and from round 2 another 4VP if you destroyed more units than you lost. From round 2, in your Command phase: 4VP for holding 1+ objectives, +4VP for holding more than your opponent.",
+      "mode": "standard",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "ca25-scorched-earth",
+      "name": "Scorched Earth",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Burn action (your Shooting phase, from round 2) on an objective you control outside your zone. If you still hold it at the end of your opponent’s next turn, it is removed and you score 5VP (No Man’s Land) or 10VP (enemy deployment zone). Also score 5VP per objective you control in your Command phase (max 10VP a turn).",
+      "mode": "standard",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end",
+        "perTurnCap": 10
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "ca25-unexploded-ordnance",
+      "name": "Unexploded Ordnance",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "The No Man’s Land objectives are Hazards. An action lets a unit holding one move it up to 6\". From round 2, at the end of each turn the active player scores per Hazard 2VP within 12\" of the enemy deployment zone, 5VP within 6\", or 8VP inside it.",
+      "mode": "standard",
+      "scoring": {
+        "when": "end",
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "ca25-hidden-supplies",
+      "name": "Hidden Supplies",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Place one extra No Man’s Land objective: move the central objective 6\" toward a corner, then place the new one 6\" from the centre toward the opposite corner. Score 5VP for holding one objective outside your zone, +5VP for holding two, and +5VP for holding more objectives than your opponent.",
+      "mode": "standard",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "ca25-the-ritual",
+      "name": "The Ritual",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "The Ritual action raises a new No Man’s Land objective next to your unit (exactly 12\" from another No Man’s Land objective, more than 6\" from the rest). Score 5VP per No Man’s Land objective you control (max 15VP a turn).",
+      "mode": "standard",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end",
+        "perTurnCap": 15
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "ca25-supply-drop",
+      "name": "Supply Drop",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Randomly mark two No Man’s Land objectives away from the centre as Alpha and Omega. Alpha is removed at the start of round 4 and Omega at the start of round 5. Score per No Man’s Land objective you control: 5VP in rounds 2-3, 8VP in round 4, and 15VP in round 5.",
+      "mode": "standard",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "ca25-syphoned-power",
+      "name": "Syphoned Power",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "The Defender starts with 50VP. From round 2, the Attacker’s action syphons objectives they hold, moving VP from the Defender to the Attacker: 2VP in the Attacker’s zone, 3VP in No Man’s Land, 5VP in the Defender’s zone (max 15VP a turn).",
+      "mode": "asymmetric-war",
+      "scoring": {
+        "when": "any",
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "any",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "ca25-establish-control",
+      "name": "Establish Control",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "If you don’t hold all your home objectives, score 3VP per objective you control. If you do, score 3VP for each home objective plus 5VP for each other objective (max 15VP a turn).",
+      "mode": "asymmetric-war",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end",
+        "perTurnCap": 15
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "ca25-uneven-ground",
+      "name": "Uneven Ground",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Score 2VP per objective you control in your zone, 4VP in No Man’s Land, and 6VP in the enemy zone (max 15VP a turn).",
+      "mode": "asymmetric-war",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end",
+        "perTurnCap": 15
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "ca25-denied-resources",
+      "name": "Denied Resources",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Defender: pick an objective at the start of each turn. If you still hold it at the end of the opponent’s next turn it is removed: 7VP in your zone, 10VP in No Man’s Land, 16VP in the enemy zone. Attacker: in your Command phase score 3VP, 5VP or 8VP per objective held in your zone, No Man’s Land, or the enemy zone (max 15VP a turn).",
+      "mode": "asymmetric-war",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "ca25-hold-out",
+      "name": "Hold Out",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "5VP per objective you control (max 15VP a turn).",
+      "mode": "asymmetric-war",
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end",
+        "perTurnCap": 15
       },
       "effects": [
         {
@@ -369,36 +1012,14 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Take and Hold vs Take and Hold: Rounds 1-2: 2VP at the end of your turn for holding more objectives than your opponent. From round 2: 3VP per objective you hold, +2VP for each non-home one if you also hold your home objective.",
       "disposition": "take-and-hold",
       "vsDisposition": "take-and-hold",
-      "summary": "Take and Hold vs Take and Hold — mirror match — both sides dig in for the same ground; see the official card for the exact objectives and scoring.",
+      "mirror": true,
       "scoring": {
         "when": "command",
-        "fromRound": 2
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "command",
-          "appliesTo": "primary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "primary",
-      "id": "e11-determined-acquisition",
-      "name": "Determined Acquisition",
-      "edition": "11e",
-      "season": "chapter-approved-2026-27",
-      "seed": true,
-      "text": null,
-      "disposition": "take-and-hold",
-      "vsDisposition": "disruption",
-      "summary": "Take and Hold vs Disruption — hold ground against an infiltrator; see the official card for the exact objectives and scoring.",
-      "scoring": {
-        "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -417,12 +1038,14 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Take and Hold vs Purge the Foe: 3VP at the end of your turn for holding a central objective. From round 2: 5VP per non-home objective you hold (round 5 scores at the end of your turn).",
       "disposition": "take-and-hold",
       "vsDisposition": "purge-the-foe",
-      "summary": "Take and Hold vs Purge the Foe — dig in and don’t give an inch to an army built to kill; see the official card for the exact objectives and scoring.",
+      "mirror": false,
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -435,18 +1058,20 @@
     },
     {
       "type": "primary",
-      "id": "e11-inescapable-dominion",
-      "name": "Inescapable Dominion",
+      "id": "e11-determined-acquisition",
+      "name": "Determined Acquisition",
       "edition": "11e",
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Take and Hold vs Disruption: 2VP at the end of your turn for each non-home objective you took this turn. From round 2: 3VP per objective you hold, +3VP for each one in your opponent’s territory.",
       "disposition": "take-and-hold",
-      "vsDisposition": "priority-assets",
-      "summary": "Take and Hold vs Priority Assets — hold ground while the foe runs actions around you; see the official card for the exact objectives and scoring.",
+      "vsDisposition": "disruption",
+      "mirror": false,
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -465,12 +1090,40 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Take and Hold vs Reconnaissance: 3VP at the end of your turn if a unit on an objective destroyed an enemy unit, or an enemy unit that started on an objective died. From round 2: 4VP per non-home objective held, +3VP at the end of your turn for taking a new one.",
       "disposition": "take-and-hold",
       "vsDisposition": "reconnaissance",
-      "summary": "Take and Hold vs Reconnaissance — hold the table against a fast, spread-out foe; see the official card for the exact objectives and scoring.",
+      "mirror": false,
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-inescapable-dominion",
+      "name": "Inescapable Dominion",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Take and Hold vs Priority Assets: 4VP at the end of your turn for holding 3+ objectives. From round 2: 5VP for holding 2+ and 4VP for holding more than your opponent. End of battle: 5VP for holding the enemy home objective.",
+      "disposition": "take-and-hold",
+      "vsDisposition": "priority-assets",
+      "mirror": false,
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -489,36 +1142,14 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Purge the Foe vs Take and Hold: 3VP at the end of your turn if you destroyed an enemy unit. From round 2: 4VP per non-home objective held, +3VP for taking a new one. End of battle: 5VP for holding a central objective.",
       "disposition": "purge-the-foe",
       "vsDisposition": "take-and-hold",
-      "summary": "Purge the Foe vs Take and Hold — break a dug-in defender by destroying it; see the official card for the exact objectives and scoring.",
+      "mirror": false,
       "scoring": {
         "when": "command",
-        "fromRound": 2
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "command",
-          "appliesTo": "primary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "primary",
-      "id": "e11-punishment",
-      "name": "Punishment",
-      "edition": "11e",
-      "season": "chapter-approved-2026-27",
-      "seed": true,
-      "text": null,
-      "disposition": "purge-the-foe",
-      "vsDisposition": "disruption",
-      "summary": "Purge the Foe vs Disruption — punish an infiltrator for overextending; see the official card for the exact objectives and scoring.",
-      "scoring": {
-        "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -537,12 +1168,14 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Purge the Foe vs Purge the Foe: 3VP at the end of your turn if you destroyed an enemy unit. From round 2: 4VP for holding a non-home objective, 5VP if you destroyed more units this turn than you lost last turn, and 5VP for holding the enemy home objective.",
       "disposition": "purge-the-foe",
       "vsDisposition": "purge-the-foe",
-      "summary": "Purge the Foe vs Purge the Foe — mirror match — whoever kills more, faster, wins the primary; see the official card for the exact objectives and scoring.",
+      "mirror": true,
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -555,18 +1188,20 @@
     },
     {
       "type": "primary",
-      "id": "e11-destroyer-s-wrath",
-      "name": "Destroyer’s Wrath",
+      "id": "e11-punishment",
+      "name": "Punishment",
       "edition": "11e",
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Purge the Foe vs Disruption: At the start of your turn, condemn 1-3 enemy units that are on objectives or killed your units last turn. 5VP at the end of any turn in which a condemned unit leaves the table. From round 2: 4VP for holding a non-home objective, 5VP for holding more than your opponent. End of battle: 8VP for the enemy home objective.",
       "disposition": "purge-the-foe",
-      "vsDisposition": "priority-assets",
-      "summary": "Purge the Foe vs Priority Assets — race to destroy units before objective actions complete; see the official card for the exact objectives and scoring.",
+      "vsDisposition": "disruption",
+      "mirror": false,
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -585,12 +1220,40 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Purge the Foe vs Reconnaissance: A unit that destroys an enemy unit can consecrate a non-home objective it is on (place an operation marker). End of your turn: 3VP for 1-2 consecrated objectives, 6VP for 3+. From round 2: 4VP for holding a non-home objective, plus more for holding more than your opponent.",
       "disposition": "purge-the-foe",
       "vsDisposition": "reconnaissance",
-      "summary": "Purge the Foe vs Reconnaissance — hunt down a spread-out, mobile foe; see the official card for the exact objectives and scoring.",
+      "mirror": false,
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-destroyer-s-wrath",
+      "name": "Destroyer’s Wrath",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Purge the Foe vs Priority Assets: 3VP at the end of your turn if you destroyed an enemy unit. From round 2: 4VP for holding a non-home objective, 6VP for holding more than your opponent, and 4VP if you destroyed more units this turn than you lost last turn.",
+      "disposition": "purge-the-foe",
+      "vsDisposition": "priority-assets",
+      "mirror": false,
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -609,36 +1272,14 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Disruption vs Take and Hold: Booby Trap action on objectives or terrain areas outside your zone: 2VP per area trapped this turn (+3VP if it is an objective), and 3VP when an enemy unit that started in a trapped area dies. From round 2: 4VP for holding a non-home objective.",
       "disposition": "disruption",
       "vsDisposition": "take-and-hold",
-      "summary": "Disruption vs Take and Hold — slip past a dug-in line to act behind it; see the official card for the exact objectives and scoring.",
+      "mirror": false,
       "scoring": {
         "when": "command",
-        "fromRound": 2
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "command",
-          "appliesTo": "primary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "primary",
-      "id": "e11-outmanoeuvre",
-      "name": "Outmanoeuvre",
-      "edition": "11e",
-      "season": "chapter-approved-2026-27",
-      "seed": true,
-      "text": null,
-      "disposition": "disruption",
-      "vsDisposition": "disruption",
-      "summary": "Disruption vs Disruption — mirror match — both sides race for the same actions; see the official card for the exact objectives and scoring.",
-      "scoring": {
-        "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -657,12 +1298,14 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Disruption vs Purge the Foe: 2VP per enemy unit destroyed in your turn. From round 2: 4VP for holding a non-home objective, and 3VP at the end of your turn for holding both a central and an expansion objective.",
       "disposition": "disruption",
       "vsDisposition": "purge-the-foe",
-      "summary": "Disruption vs Purge the Foe — stay alive and finish the job while being hunted; see the official card for the exact objectives and scoring.",
+      "mirror": false,
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -675,18 +1318,20 @@
     },
     {
       "type": "primary",
-      "id": "e11-locate-and-deny",
-      "name": "Locate and Deny",
+      "id": "e11-outmanoeuvre",
+      "name": "Outmanoeuvre",
       "edition": "11e",
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Disruption vs Disruption: 10VP at the end of your turn for holding the enemy home objective. Per non-home objective held: 4VP at the end of your round-1 turn, 5VP in your Command phase in rounds 2-3, 6VP at the end of your turn from round 4.",
       "disposition": "disruption",
-      "vsDisposition": "priority-assets",
-      "summary": "Disruption vs Priority Assets — beat the foe to the actions that matter; see the official card for the exact objectives and scoring.",
+      "vsDisposition": "disruption",
+      "mirror": true,
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -705,12 +1350,40 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Disruption vs Reconnaissance: Decoy action on non-home objectives: 2VP per decoyed objective at the end of your turn, +2VP if it is in your opponent’s territory. From round 2: 4VP for holding a non-home objective. End of battle: 10VP if 4+ objectives are decoyed.",
       "disposition": "disruption",
       "vsDisposition": "reconnaissance",
-      "summary": "Disruption vs Reconnaissance — out-manoeuvre a foe built for reach and mobility; see the official card for the exact objectives and scoring.",
+      "mirror": false,
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-locate-and-deny",
+      "name": "Locate and Deny",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Disruption vs Priority Assets: Start of battle: put 5 operation markers in terrain areas outside your zone. 4VP for killing an enemy unit that started on an objective, and 4VP when only one of your markers is left and you alone hold its terrain area. From round 2: 4VP for holding a non-home objective.",
+      "disposition": "disruption",
+      "vsDisposition": "priority-assets",
+      "mirror": false,
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -729,36 +1402,14 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Reconnaissance vs Take and Hold: End of your turn: 3VP for units wholly in 3 table quarters (6VP for 4), not within 6\" of the centre, plus 1VP per enemy unit destroyed. From round 2: 3VP for holding a non-home objective.",
       "disposition": "reconnaissance",
       "vsDisposition": "take-and-hold",
-      "summary": "Reconnaissance vs Take and Hold — range across the table against a dug-in defender; see the official card for the exact objectives and scoring.",
+      "mirror": false,
       "scoring": {
         "when": "command",
-        "fromRound": 2
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "command",
-          "appliesTo": "primary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "primary",
-      "id": "e11-surveil-the-foe",
-      "name": "Surveil the Foe",
-      "edition": "11e",
-      "season": "chapter-approved-2026-27",
-      "seed": true,
-      "text": null,
-      "disposition": "reconnaissance",
-      "vsDisposition": "disruption",
-      "summary": "Reconnaissance vs Disruption — contest ground against a foe slipping through it; see the official card for the exact objectives and scoring.",
-      "scoring": {
-        "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -777,12 +1428,14 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Reconnaissance vs Purge the Foe: From round 2: 4VP for holding a non-home objective. Triangulate action (once per turn, from round 2): 3VP, 6VP or 10VP for 1, 2 or 3+ triangulated objectives. End of battle: 10VP for holding 4+ objectives.",
       "disposition": "reconnaissance",
       "vsDisposition": "purge-the-foe",
-      "summary": "Reconnaissance vs Purge the Foe — stay spread out and mobile against a killing spree; see the official card for the exact objectives and scoring.",
+      "mirror": false,
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -795,18 +1448,20 @@
     },
     {
       "type": "primary",
-      "id": "e11-search-and-scour",
-      "name": "Search and Scour",
+      "id": "e11-surveil-the-foe",
+      "name": "Surveil the Foe",
       "edition": "11e",
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Reconnaissance vs Disruption: Ending a move on an objective clears the opponent’s operation markers there. 4VP at the end of your turn for surveilling enemy units. From round 2: 4VP for holding a non-home objective, 4VP for holding more than your opponent, and 5VP if none of their operation markers remain.",
       "disposition": "reconnaissance",
-      "vsDisposition": "priority-assets",
-      "summary": "Reconnaissance vs Priority Assets — range across the table while the foe runs objective actions; see the official card for the exact objectives and scoring.",
+      "vsDisposition": "disruption",
+      "mirror": false,
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -825,12 +1480,40 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Reconnaissance vs Reconnaissance: Round 1: 6VP for holding a central objective. From round 2: 4VP for holding a non-home objective, and 7VP per unit completing Extract Intelligence. End of battle: 5VP for 3+ of your operation markers on the table and 5VP for one on the enemy home objective.",
       "disposition": "reconnaissance",
       "vsDisposition": "reconnaissance",
-      "summary": "Reconnaissance vs Reconnaissance — mirror match — both sides spread out for reach and contest; see the official card for the exact objectives and scoring.",
+      "mirror": true,
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "primary",
+      "id": "e11-search-and-scour",
+      "name": "Search and Scour",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Reconnaissance vs Priority Assets: 3VP at the end of your turn for holding a central objective, and 2VP for killing an enemy unit that started in a terrain area. From round 2: 4VP per non-home objective held. End of battle: 5VP if no enemy unit is wholly in your territory.",
+      "disposition": "reconnaissance",
+      "vsDisposition": "priority-assets",
+      "mirror": false,
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -849,36 +1532,14 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Priority Assets vs Take and Hold: Secure Asset action (once per turn) on a non-home objective: 4VP. 2VP for killing an enemy unit that started on a central objective. From round 2: 4VP for holding a non-home objective, 4VP for holding 3+.",
       "disposition": "priority-assets",
       "vsDisposition": "take-and-hold",
-      "summary": "Priority Assets vs Take and Hold — run objective actions against a dug-in defender; see the official card for the exact objectives and scoring.",
+      "mirror": false,
       "scoring": {
         "when": "command",
-        "fromRound": 2
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "command",
-          "appliesTo": "primary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "primary",
-      "id": "e11-extract-relic",
-      "name": "Extract Relic",
-      "edition": "11e",
-      "season": "chapter-approved-2026-27",
-      "seed": true,
-      "text": null,
-      "disposition": "priority-assets",
-      "vsDisposition": "disruption",
-      "summary": "Priority Assets vs Disruption — complete an extraction action while being infiltrated; see the official card for the exact objectives and scoring.",
-      "scoring": {
-        "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -897,12 +1558,14 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Priority Assets vs Purge the Foe: 2VP at the end of your turn for holding a central objective, +1VP per operation marker on it (from the Maintain Control action). From round 2: 4VP for holding a non-home objective, +4VP if one is central. End of battle: 10VP for the enemy home objective.",
       "disposition": "priority-assets",
       "vsDisposition": "purge-the-foe",
-      "summary": "Priority Assets vs Purge the Foe — you score for controlling central objectives plus placing Operation Markers on them; the Purge the Foe player instead scores for destroying units each turn, with a bonus for out-killing their own total from the round before; see the official card for the exact objectives and scoring.",
+      "mirror": false,
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -915,18 +1578,20 @@
     },
     {
       "type": "primary",
-      "id": "e11-sabotage",
-      "name": "Sabotage",
+      "id": "e11-extract-relic",
+      "name": "Extract Relic",
       "edition": "11e",
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Priority Assets vs Disruption: Sensor sweep action: 4VP. 3VP for killing an enemy unit that started on an objective, and 4VP when only one enemy operation marker is left and you alone hold its terrain area. From round 2: 4VP for holding a non-home objective.",
       "disposition": "priority-assets",
-      "vsDisposition": "priority-assets",
-      "summary": "Priority Assets vs Priority Assets — mirror match — both sides race to complete the same actions; see the official card for the exact objectives and scoring.",
+      "vsDisposition": "disruption",
+      "mirror": false,
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -945,12 +1610,14 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
+      "summary": "Priority Assets vs Reconnaissance: Vanguard Operation action (once per turn) in a terrain area in your opponent’s territory, completing if no enemies are in it: 4VP. 2VP for destroying an enemy unit. From round 2: 4VP for holding a non-home objective. End of battle: 10VP for the enemy home objective.",
       "disposition": "priority-assets",
       "vsDisposition": "reconnaissance",
-      "summary": "Priority Assets vs Reconnaissance — run objective actions against a fast, spread-out foe; see the official card for the exact objectives and scoring.",
+      "mirror": false,
       "scoring": {
         "when": "command",
-        "fromRound": 2
+        "fromRound": 2,
+        "lastTurnAt": "end"
       },
       "effects": [
         {
@@ -962,14 +1629,829 @@
       "version": null
     },
     {
+      "type": "primary",
+      "id": "e11-sabotage",
+      "name": "Sabotage",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Priority Assets vs Priority Assets: Sabotage action on non-home objectives: 3VP per unit that committed sabotage this turn, +2VP for each one in your opponent’s territory. From round 2: 4VP for holding a non-home objective.",
+      "disposition": "priority-assets",
+      "vsDisposition": "priority-assets",
+      "mirror": true,
+      "scoring": {
+        "when": "command",
+        "fromRound": 2,
+        "lastTurnAt": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "command",
+          "appliesTo": "primary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "lev-dawn-of-war",
+      "name": "Dawn of War",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Deployment zones are strips along the two long table edges. See the official card for exact measurements and objective positions.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "lev-hammer-and-anvil",
+      "name": "Hammer and Anvil",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Deployment zones are deep strips along the two short table edges. See the official card for exact measurements and objective positions.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "lev-search-and-destroy",
+      "name": "Search and Destroy",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Diagonally opposite table quarters, with a circle cut out around the centre. See the official card for exact measurements and objective positions.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "lev-sweeping-engagement",
+      "name": "Sweeping Engagement",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Long-edge zones offset from each other, with a step in each zone. See the official card for exact measurements and objective positions.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "lev-crucible-of-battle",
+      "name": "Crucible of Battle",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Triangular zones in diagonally opposite corners. See the official card for exact measurements and objective positions.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "pn-tipping-point",
+      "legacyId": "tipping-point",
+      "name": "Tipping Point",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Stepped zones that bulge toward the centre on opposite sides. See the official card for exact measurements and objective positions.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "pn-sweeping-engagement",
+      "legacyId": "sweeping-engagement",
+      "name": "Sweeping Engagement",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Long-edge zones offset from each other, with a step in each zone. See the official card for exact measurements and objective positions.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "pn-search-and-destroy",
+      "legacyId": "search-and-destroy",
+      "name": "Search and Destroy",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Diagonally opposite table quarters, with a circle cut out around the centre. See the official card for exact measurements and objective positions.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "pn-hammer-and-anvil",
+      "legacyId": "hammer-and-anvil",
+      "name": "Hammer and Anvil",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Deployment zones are deep strips along the two short table edges. See the official card for exact measurements and objective positions.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "pn-dawn-of-war",
+      "legacyId": "dawn-of-war",
+      "name": "Dawn of War",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Deployment zones are strips along the two long table edges. See the official card for exact measurements and objective positions.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "pn-crucible-of-battle",
+      "legacyId": "crucible-of-battle",
+      "name": "Crucible of Battle",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Triangular zones in diagonally opposite corners. See the official card for exact measurements and objective positions.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "ca25-tipping-point",
+      "name": "Tipping Point",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Stepped zones that bulge toward the centre on opposite sides. Incursion and Strike Force each have their own version. See the official card for exact measurements and objective positions.",
+      "mode": "standard",
+      "sizes": [
+        "incursion",
+        "strike-force"
+      ],
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "ca25-sweeping-engagement",
+      "name": "Sweeping Engagement",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Long-edge zones offset from each other, with a step in each zone. Incursion and Strike Force each have their own version. See the official card for exact measurements and objective positions.",
+      "mode": "standard",
+      "sizes": [
+        "incursion",
+        "strike-force"
+      ],
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "ca25-search-and-destroy",
+      "name": "Search and Destroy",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Diagonally opposite table quarters, with a circle cut out around the centre. Incursion and Strike Force each have their own version. See the official card for exact measurements and objective positions.",
+      "mode": "standard",
+      "sizes": [
+        "incursion",
+        "strike-force"
+      ],
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "ca25-hammer-and-anvil",
+      "name": "Hammer and Anvil",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Deployment zones are deep strips along the two short table edges. Incursion and Strike Force each have their own version. See the official card for exact measurements and objective positions.",
+      "mode": "standard",
+      "sizes": [
+        "incursion",
+        "strike-force"
+      ],
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "ca25-dawn-of-war",
+      "name": "Dawn of War",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Deployment zones are strips along the two long table edges. Incursion and Strike Force each have their own version. See the official card for exact measurements and objective positions.",
+      "mode": "standard",
+      "sizes": [
+        "incursion",
+        "strike-force"
+      ],
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "ca25-crucible-of-battle",
+      "name": "Crucible of Battle",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Triangular zones in diagonally opposite corners. Incursion and Strike Force each have their own version. See the official card for exact measurements and objective positions.",
+      "mode": "standard",
+      "sizes": [
+        "incursion",
+        "strike-force"
+      ],
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "ca25-tip-of-the-spear",
+      "name": "Tip of the Spear",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Asymmetric War map: the Attacker drives into a narrow Defender position. See the official card for exact measurements and objective positions.",
+      "mode": "asymmetric-war",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "ca25-pincer-attack",
+      "name": "Pincer Attack",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Asymmetric War map: the Attacker comes at the Defender from two sides. See the official card for exact measurements and objective positions.",
+      "mode": "asymmetric-war",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "ca25-last-stand",
+      "name": "Last Stand",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Asymmetric War map: the Defender holds a heavily fortified pocket, with sparse terrain elsewhere. See the official card for exact measurements and objective positions.",
+      "mode": "asymmetric-war",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "ca25-defensive-line",
+      "name": "Defensive Line",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Asymmetric War map: the Defender holds a fortified line across the diagonal of the table. See the official card for exact measurements and objective positions.",
+      "mode": "asymmetric-war",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "ca25-breakout",
+      "name": "Breakout",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Asymmetric War map: the Defender starts in a fortified position and fights its way out. See the official card for exact measurements and objective positions.",
+      "mode": "asymmetric-war",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "e11-tipping-point",
+      "name": "Tipping Point",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Stepped zones that bulge toward the centre on opposite sides. Each map has recommended terrain layouts A-C. See the official card for measurements, home/central/expansion objectives, and territories.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "e11-sweeping-engagement",
+      "name": "Sweeping Engagement",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Long-edge zones offset from each other, with a step in each zone. Each map has recommended terrain layouts A-C. See the official card for measurements, home/central/expansion objectives, and territories.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "e11-search-and-destroy",
+      "name": "Search and Destroy",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Diagonally opposite table quarters, with a circle cut out around the centre. Each map has recommended terrain layouts A-C. See the official card for measurements, home/central/expansion objectives, and territories.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "e11-hammer-and-anvil",
+      "name": "Hammer and Anvil",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Deployment zones are deep strips along the two short table edges. Each map has recommended terrain layouts A-C. See the official card for measurements, home/central/expansion objectives, and territories.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "e11-dawn-of-war",
+      "name": "Dawn of War",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Deployment zones are strips along the two long table edges. Each map has recommended terrain layouts A-C. See the official card for measurements, home/central/expansion objectives, and territories.",
+      "version": null
+    },
+    {
+      "type": "deployment",
+      "id": "e11-crucible-of-battle",
+      "name": "Crucible of Battle",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Triangular zones in diagonally opposite corners. Each map has recommended terrain layouts A-C. See the official card for measurements, home/central/expansion objectives, and territories.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "lev-chosen-battlefield",
+      "name": "Chosen Battlefield",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Players alternate placing the objectives instead of using the map positions: one in each deployment zone and the rest in No Man’s Land, each more than 6\" from a table edge and more than 9\" from other objectives.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "lev-chilling-rain",
+      "name": "Chilling Rain",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Blank card: no extra rule this game.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "lev-sweep-and-clear",
+      "name": "Sweep and Clear",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "An objective you control at the end of your Command phase stays yours with nobody in range, until your opponent takes it at the end of one of their Command phases.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "lev-hidden-supplies",
+      "name": "Hidden Supplies",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Add one extra No Man’s Land objective: move the central objective 6\" toward a corner, then place the new one 6\" from the centre toward the opposite corner.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "lev-minefields",
+      "name": "Minefields",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "A unit that rolls a 6 for its Advance roll suffers 1 mortal wound.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "lev-targets-of-opportunity",
+      "name": "Targets of Opportunity",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Players keep up to 3 active secondaries instead of 2. Players using Fixed missions also draw from their deck to top up to 3.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "lev-scrambler-fields",
+      "name": "Scrambler Fields",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Infiltrators, Scouts moves, redeploys and units arriving from Reserves cannot set up or end within range of an objective in No Man’s Land or the enemy zone.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "lev-delayed-reserves",
+      "name": "Delayed Reserves",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Until round 3, every Reserves or Strategic Reserves unit needs a 3+ on a D6 to arrive.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "lev-maelstrom-of-battle",
+      "name": "Maelstrom of Battle",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Draw two more mission rules (more if Chilling Rain comes up) and apply them all.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "lev-supply-lines",
+      "name": "Supply Lines",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "If you hold your home objective at the start of your Command phase, roll a D6. On a 4+ you gain 1CP.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "lev-secret-intel",
+      "name": "Secret Intel",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "The first time you draw secondaries in each Command phase, draw one extra card, then discard one of your active cards.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "lev-vox-static",
+      "name": "Vox Static",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Command Re-roll and New Orders cost 2CP.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "pn-inspired-leadership",
+      "legacyId": "inspired-leadership",
+      "name": "Inspired Leadership",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "While your WARLORD is outside your deployment zone, your units within 9\" that can see it add 1 to Battle-shock tests.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "pn-rapid-escalation",
+      "legacyId": "rapid-escalation",
+      "name": "Rapid Escalation",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "In round 1, BATTLELINE units can arrive from Strategic Reserves wholly within 6\" of any table edge (not in the enemy zone), up to 10% of the points limit (100/200/300 pts).",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "pn-smoke-and-mirrors",
+      "legacyId": "smoke-and-mirrors",
+      "name": "Smoke and Mirrors",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "After deployment, each player (Attacker first) can move one deployed unit into Strategic Reserves, up to 25% of the points limit (250/500/750 pts).",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "pn-hidden-supplies",
+      "legacyId": "hidden-supplies",
+      "name": "Hidden Supplies",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Add one extra No Man’s Land objective: move the central objective 6\" toward a corner, then place the new one 6\" from the centre toward the opposite corner. Redraw this card if The Ritual is the primary.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "pn-raise-banners",
+      "legacyId": "raise-banners",
+      "name": "Raise Banners",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "At the end of each turn, a BATTLELINE unit on an objective you control raises a banner for 1VP (counts as secondary VP). Each objective gives you one banner at most.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "pn-stalwarts",
+      "legacyId": "stalwarts",
+      "name": "Stalwarts",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "BATTLELINE units can still shoot after performing an Action, and can perform Actions while in Engagement Range.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "pn-adapt-or-die",
+      "legacyId": "adapt-or-die",
+      "name": "Adapt or Die",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Fixed: once per battle, swap one of your secondaries for another Fixed card at the end of your turn. Tactical: twice per battle, draw an extra card and shuffle one of the two back.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "pn-swift-action",
+      "legacyId": "swift-action",
+      "name": "Swift Action",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "BATTLELINE units can Advance or Fall Back and still perform Actions.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "pn-fog-of-war",
+      "legacyId": "fog-of-war",
+      "name": "Fog of War",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "In round 1 every unit has the Benefit of Cover, and no Core Stratagems except New Orders can be used.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "pn-prepared-positions",
+      "legacyId": "prepared-positions",
+      "name": "Prepared Positions",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Go to Ground and Heroic Intervention cost 0CP on BATTLELINE units (each once per turn).",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "ca25-martial-pride",
+      "name": "Martial Pride",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Non-VEHICLE BATTLELINE units can Advance and still start an Action, and can shoot after starting one.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "ca25-ruinscape",
+      "name": "Ruinscape",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Normal and Advance moves can pass horizontally through terrain features.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "ca25-night-fighting",
+      "name": "Night Fighting",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "A unit can only be targeted by ranged attacks from within 18\".",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "ca25-high-octane",
+      "name": "High Octane",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Advancing adds a flat 6\" to Move instead of rolling.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "ca25-rapid-escalation",
+      "name": "Rapid Escalation",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "In round 1, units can arrive from Strategic Reserves wholly within 6\" of any edge (not in the enemy zone, not via Deep Strike), up to 200 pts in Incursion or 400 pts otherwise.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "ca25-bloodlust",
+      "name": "Bloodlust",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Units can declare a charge against enemies within 18\", and Charge rolls use 3D6.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "ca25-adapt-or-die",
+      "name": "Adapt or Die",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Fixed: once per battle, swap one of your secondaries for another Fixed card at the end of your turn. Tactical: twice per battle, draw an extra card and shuffle one of the two back.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "ca25-lords-of-war",
+      "name": "Lords of War",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Non-VEHICLE WARLORD models get +3 Attacks on every weapon.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "ca25-point-blank",
+      "name": "Point Blank",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Ranged weapons (except Blast) gain [PISTOL].",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "e11-nowhere-to-hide",
+      "name": "Nowhere to Hide",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Terrain features lose the Solid rule, so models can see through any gap.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "e11-mirrored-world",
+      "name": "Mirrored World",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Both players swap to the same mirror primary (Battlefield Dominance, Meatgrinder, Outmanoeuvre, Gather Intel or Sabotage), either agreed or rolled on a D6.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "e11-scrambled-communications",
+      "name": "Scrambled Communications",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "The players swap Primary Mission cards.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "e11-martial-pride",
+      "name": "Martial Pride",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "BATTLELINE units can start an action after advancing, and can shoot after starting one.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "e11-ruinscape",
+      "name": "Ruinscape",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Units have the MOBILE keyword while making normal or advance moves.",
+      "version": null
+    },
+    {
+      "type": "twist",
+      "id": "e11-night-fighting",
+      "name": "Night Fighting",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Units are not visible to enemies more than 18\" away, and [INDIRECT FIRE] can’t target them from beyond 18\".",
+      "version": null
+    },
+    {
       "type": "secondary",
-      "id": "behind-enemy-lines",
+      "id": "lev-assassination",
+      "name": "Assassination",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Fixed: 4VP for each enemy CHARACTER model destroyed. Tactical: 5VP if an enemy CHARACTER unit died this turn or none are left.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "lev-behind-enemy-lines",
       "name": "Behind Enemy Lines",
       "edition": "10e",
-      "season": "pariah-nexus",
+      "season": "leviathan",
       "seed": true,
       "text": null,
-      "summary": "Have units wholly within the enemy deployment zone at end of turn.",
+      "summary": "Two or more units (not AIRCRAFT) wholly inside the enemy deployment zone at the end of your turn: 4VP Fixed or 5VP Tactical. With only one unit: 3VP.",
       "tactical": true,
       "fixedEligible": true,
       "scoring": {
@@ -986,128 +2468,13 @@
     },
     {
       "type": "secondary",
-      "id": "engage-on-all-fronts",
-      "name": "Engage on All Fronts",
-      "edition": "10e",
-      "season": "pariah-nexus",
-      "seed": true,
-      "text": null,
-      "summary": "Have units in several different table quarters / far apart.",
-      "tactical": true,
-      "fixedEligible": true,
-      "scoring": {
-        "when": "end"
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "end",
-          "appliesTo": "secondary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "secondary",
-      "id": "storm-hostile-objective",
-      "name": "Storm Hostile Objective",
-      "edition": "10e",
-      "season": "pariah-nexus",
-      "seed": true,
-      "text": null,
-      "summary": "Take control of an objective in the enemy deployment zone.",
-      "tactical": true,
-      "fixedEligible": true,
-      "scoring": {
-        "when": "end"
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "end",
-          "appliesTo": "secondary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "secondary",
-      "id": "secure-no-man-s-land",
-      "name": "Secure No Man’s Land",
-      "edition": "10e",
-      "season": "pariah-nexus",
-      "seed": true,
-      "text": null,
-      "summary": "Control objectives outside both deployment zones.",
-      "tactical": true,
-      "fixedEligible": true,
-      "scoring": {
-        "when": "end"
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "end",
-          "appliesTo": "secondary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "secondary",
-      "id": "cleanse",
-      "name": "Cleanse",
-      "edition": "10e",
-      "season": "pariah-nexus",
-      "seed": true,
-      "text": null,
-      "summary": "Perform an action on objectives you control to \"cleanse\" them.",
-      "tactical": true,
-      "fixedEligible": true,
-      "scoring": {
-        "when": "end"
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "end",
-          "appliesTo": "secondary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "secondary",
-      "id": "area-denial",
-      "name": "Area Denial",
-      "edition": "10e",
-      "season": "pariah-nexus",
-      "seed": true,
-      "text": null,
-      "summary": "Control the centre of the table free of enemy models nearby.",
-      "tactical": true,
-      "fixedEligible": true,
-      "scoring": {
-        "when": "end"
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "end",
-          "appliesTo": "secondary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "secondary",
-      "id": "bring-it-down",
+      "id": "lev-bring-it-down",
       "name": "Bring It Down",
       "edition": "10e",
-      "season": "pariah-nexus",
+      "season": "leviathan",
       "seed": true,
       "text": null,
-      "summary": "Destroy enemy MONSTER / VEHICLE units; bigger ones score more.",
+      "summary": "2VP per enemy MONSTER or VEHICLE model destroyed, +1VP each for 10+, 15+ and 20+ Wounds. Tactical: +1VP when achieved, max 8VP.",
       "tactical": true,
       "fixedEligible": true,
       "scoring": {
@@ -1124,13 +2491,313 @@
     },
     {
       "type": "secondary",
-      "id": "assassination",
+      "id": "lev-engage-on-all-fronts",
+      "name": "Engage on All Fronts",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Units wholly within 3 or 4 table quarters (more than 3\" from the other quarters, not Battle-shocked): 2VP or 4VP. Tactical adds +1VP.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "lev-storm-hostile-objective",
+      "name": "Storm Hostile Objective",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Take an objective your opponent held at the start of your turn: 4VP Fixed or 5VP Tactical. Redraw if drawn in round 1.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "lev-cleanse",
+      "name": "Cleanse",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Action in your Shooting phase: cleanse objectives you control outside your deployment zone. 1 objective = 2VP Fixed or 3VP Tactical; 2+ = 4VP Fixed or 5VP Tactical.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "lev-deploy-teleport-homer",
+      "name": "Deploy Teleport Homer",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Action with one unit: 3VP within 6\" of the centre, or 4VP Fixed / 5VP Tactical inside the enemy deployment zone.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "lev-investigate-signals",
+      "name": "Investigate Signals",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Action: units wholly within 9\" of a table corner scan it, 2VP per corner scanned.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "lev-extend-battle-lines",
+      "name": "Extend Battle Lines",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Hold an objective in your deployment zone and one in No Man’s Land: 5VP. With a single unit left, hold one No Man’s Land objective for 2VP.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "lev-no-prisoners",
+      "name": "No Prisoners",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "2VP per enemy unit destroyed (max 5VP).",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "lev-defend-stronghold",
+      "name": "Defend Stronghold",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Hold an objective in your deployment zone at the end of your opponent’s turn: 3VP. Redraw if drawn in round 1.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "lev-overwhelming-force",
+      "name": "Overwhelming Force",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "3VP per enemy unit destroyed that began the turn on an objective (max 5VP).",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "lev-secure-no-man-s-land",
+      "name": "Secure No Man’s Land",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Hold 2+ No Man’s Land objectives: 5VP (just one: 2VP).",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "lev-area-denial",
+      "name": "Area Denial",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "A unit of yours wholly within 6\" of the centre with no enemy unit wholly within 6\" of it: 5VP. Enemies within 6\" but none within 3\": 3VP.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "lev-a-tempting-target",
+      "name": "A Tempting Target",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Your opponent picks a No Man’s Land objective. Hold it at the end of your turn: 5VP.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "lev-capture-enemy-outpost",
+      "name": "Capture Enemy Outpost",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "Hold an objective in the enemy deployment zone at the end of your turn: 8VP.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "pn-assassination",
+      "legacyId": "assassination",
       "name": "Assassination",
       "edition": "10e",
       "season": "pariah-nexus",
       "seed": true,
       "text": null,
-      "summary": "Destroy enemy CHARACTER units.",
+      "summary": "Fixed: 4VP for each enemy CHARACTER model destroyed. Tactical: 5VP if an enemy CHARACTER died this turn or none are left.",
       "tactical": true,
       "fixedEligible": true,
       "scoring": {
@@ -1147,13 +2814,14 @@
     },
     {
       "type": "secondary",
-      "id": "overwhelming-force",
-      "name": "Overwhelming Force",
+      "id": "pn-behind-enemy-lines",
+      "legacyId": "behind-enemy-lines",
+      "name": "Behind Enemy Lines",
       "edition": "10e",
       "season": "pariah-nexus",
       "seed": true,
       "text": null,
-      "summary": "Destroy enemy units while they are on an objective.",
+      "summary": "Units (not AIRCRAFT or Battle-shocked) wholly inside the enemy deployment zone: 3VP for one, 4VP for two or more. You can redraw it in round 1.",
       "tactical": true,
       "fixedEligible": true,
       "scoring": {
@@ -1170,13 +2838,14 @@
     },
     {
       "type": "secondary",
-      "id": "sabotage",
-      "name": "Sabotage",
+      "id": "pn-bring-it-down",
+      "legacyId": "bring-it-down",
+      "name": "Bring It Down",
       "edition": "10e",
       "season": "pariah-nexus",
       "seed": true,
       "text": null,
-      "summary": "Perform an action near terrain in the enemy half to \"sabotage\" it.",
+      "summary": "2VP per enemy MONSTER or VEHICLE unit destroyed, +2VP if its total starting Wounds was 15+, and +2VP more for 20+.",
       "tactical": true,
       "fixedEligible": true,
       "scoring": {
@@ -1193,13 +2862,14 @@
     },
     {
       "type": "secondary",
-      "id": "no-prisoners",
-      "name": "No Prisoners",
+      "id": "pn-storm-hostile-objective",
+      "legacyId": "storm-hostile-objective",
+      "name": "Storm Hostile Objective",
       "edition": "10e",
       "season": "pariah-nexus",
       "seed": true,
       "text": null,
-      "summary": "Score for the number of enemy models / units destroyed this turn.",
+      "summary": "4VP for taking an objective your opponent held at the start of the turn (from round 2, also for taking a new one when they held none). You can redraw it in round 1.",
       "tactical": true,
       "fixedEligible": true,
       "scoring": {
@@ -1216,105 +2886,14 @@
     },
     {
       "type": "secondary",
-      "id": "containment",
-      "name": "Containment",
-      "edition": "10e",
-      "season": "pariah-nexus",
-      "seed": true,
-      "text": null,
-      "summary": "Keep the enemy out of their own no-man’s-land / push them back.",
-      "tactical": true,
-      "fixedEligible": true,
-      "scoring": {
-        "when": "end"
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "end",
-          "appliesTo": "secondary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "secondary",
-      "id": "recover-assets",
-      "name": "Recover Assets",
-      "edition": "10e",
-      "season": "pariah-nexus",
-      "seed": true,
-      "text": null,
-      "summary": "Perform an action on objectives to recover assets.",
-      "tactical": true,
-      "fixedEligible": true,
-      "scoring": {
-        "when": "end"
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "end",
-          "appliesTo": "secondary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "secondary",
-      "id": "marked-for-death",
-      "name": "Marked for Death",
-      "edition": "10e",
-      "season": "pariah-nexus",
-      "seed": true,
-      "text": null,
-      "summary": "Destroy a set of enemy units marked at the start of the game.",
-      "tactical": true,
-      "fixedEligible": true,
-      "scoring": {
-        "when": "end"
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "end",
-          "appliesTo": "secondary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "secondary",
-      "id": "defend-stronghold",
-      "name": "Defend Stronghold",
-      "edition": "10e",
-      "season": "pariah-nexus",
-      "seed": true,
-      "text": null,
-      "summary": "Hold the objective in your own deployment zone.",
-      "tactical": true,
-      "fixedEligible": true,
-      "scoring": {
-        "when": "end"
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "end",
-          "appliesTo": "secondary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "secondary",
-      "id": "cull-the-horde",
+      "id": "pn-cull-the-horde",
+      "legacyId": "cull-the-horde",
       "name": "Cull the Horde",
       "edition": "10e",
       "season": "pariah-nexus",
       "seed": true,
       "text": null,
-      "summary": "Score more for destroying larger enemy units.",
+      "summary": "5VP per enemy INFANTRY unit destroyed that started with 20+ models (or 25+ total Wounds, or was paid for at 20+ models).",
       "tactical": true,
       "fixedEligible": true,
       "scoring": {
@@ -1331,13 +2910,38 @@
     },
     {
       "type": "secondary",
-      "id": "establish-locus",
+      "id": "pn-engage-on-all-fronts",
+      "legacyId": "engage-on-all-fronts",
+      "name": "Engage on All Fronts",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Units (not AIRCRAFT or Battle-shocked) wholly within 3 or 4 table quarters, all more than 6\" from the centre: 2VP or 4VP.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "pn-establish-locus",
+      "legacyId": "establish-locus",
       "name": "Establish Locus",
       "edition": "10e",
       "season": "pariah-nexus",
       "seed": true,
       "text": null,
-      "summary": "Perform an action on an objective you control to establish a locus.",
+      "summary": "Action with one unit: 2VP if it ends within 6\" of the centre, or 4VP inside the enemy deployment zone.",
       "tactical": true,
       "fixedEligible": true,
       "scoring": {
@@ -1354,15 +2958,694 @@
     },
     {
       "type": "secondary",
-      "id": "extend-battle-lines",
+      "id": "pn-cleanse",
+      "legacyId": "cleanse",
+      "name": "Cleanse",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Action on objectives you control outside your zone, completing at the end of your turn. 1 cleansed = 2VP, 2+ = 4VP.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "pn-recover-assets",
+      "legacyId": "recover-assets",
+      "name": "Recover Assets",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Action with units in two or three different areas (your zone, No Man’s Land, enemy zone), completing at the end of your opponent’s next turn. Three areas score more than two.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "pn-area-denial",
+      "legacyId": "area-denial",
+      "name": "Area Denial",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Your unit within 3\" of the centre: 2VP if no enemies are within 3\" of it, 5VP if none are within 6\".",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "pn-secure-no-man-s-land",
+      "legacyId": "secure-no-man-s-land",
+      "name": "Secure No Man’s Land",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Hold one No Man’s Land objective for 2VP, or two or more for 5VP.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "pn-containment",
+      "legacyId": "containment",
+      "name": "Containment",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Action with units wholly within 9\" of different table edges (outside your zone): 3VP per edge contained, max 6VP.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "pn-marked-for-death",
+      "legacyId": "marked-for-death",
+      "name": "Marked for Death",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Your opponent picks 3 of their units on the table. Score 5VP at the end of any turn in which one of them is destroyed or removed.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "pn-no-prisoners",
+      "legacyId": "no-prisoners",
+      "name": "No Prisoners",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "2VP per enemy unit destroyed (max 5VP).",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "pn-defend-stronghold",
+      "legacyId": "defend-stronghold",
+      "name": "Defend Stronghold",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "From round 2, hold an objective in your deployment zone at the end of your opponent’s turn: 3VP.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "pn-sabotage",
+      "legacyId": "sabotage",
+      "name": "Sabotage",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "Action with a unit in terrain outside your zone, completing at the end of your opponent’s next turn: 3VP, or 6VP if the unit is in the enemy deployment zone.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "pn-overwhelming-force",
+      "legacyId": "overwhelming-force",
+      "name": "Overwhelming Force",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "3VP per enemy unit destroyed that started the turn on an objective (max 5VP).",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "pn-extend-battle-lines",
+      "legacyId": "extend-battle-lines",
       "name": "Extend Battle Lines",
       "edition": "10e",
       "season": "pariah-nexus",
       "seed": true,
       "text": null,
-      "summary": "Control objectives in your own and in no-man’s-land.",
+      "summary": "Hold an objective in your deployment zone and one in No Man’s Land: 5VP. With a single unit left, hold one No Man’s Land objective for 2VP.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "ca25-behind-enemy-lines",
+      "name": "Behind Enemy Lines",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Units (not AIRCRAFT or Battle-shocked) wholly inside the enemy deployment zone: 3VP for one, 4VP for two or more. You can redraw it in round 1.",
       "tactical": true,
       "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "ca25-storm-hostile-objective",
+      "name": "Storm Hostile Objective",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "4VP for taking an objective your opponent held at the start of the turn (from round 2, also for taking a new one when they held none). You can redraw it in round 1.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "ca25-engage-on-all-fronts",
+      "name": "Engage on All Fronts",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Have a presence (units not AIRCRAFT or Battle-shocked, wholly in a quarter and more than 6\" from the centre) in 2, 3 or 4 table quarters: 1VP, 2VP or 4VP.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "ca25-establish-locus",
+      "name": "Establish Locus",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Action with one unit: 2VP if it ends within 6\" of the centre, or 4VP inside the enemy deployment zone.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "ca25-cleanse",
+      "name": "Cleanse",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Action on objectives you control outside your zone, completing at the end of your turn. 1 cleansed = 2VP; 2+ = 4VP Fixed or 5VP Tactical.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "ca25-assassination",
+      "name": "Assassination",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Fixed: 4VP per enemy CHARACTER model destroyed with 4+ Wounds, 3VP for one with less. Tactical: 5VP if an enemy CHARACTER died this turn or none are left.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "ca25-no-prisoners",
+      "name": "No Prisoners",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "2VP per enemy unit destroyed (max 5VP). Fixed only counts Bodyguard and non-CHARACTER units, and it can’t be taken as Fixed in tournament play.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "tournamentFixed": false,
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "ca25-cull-the-horde",
+      "name": "Cull the Horde",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Enemy INFANTRY units with a Starting Strength of 13+ (Attached units count): Fixed scores 5VP for each one destroyed; Tactical scores 5VP if one died this turn.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "ca25-bring-it-down",
+      "name": "Bring It Down",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Fixed: 2VP per enemy MONSTER or VEHICLE unit destroyed, +2VP if its total starting Wounds was 15+, and +2VP more for 20+. Tactical: 4VP if one died this turn.",
+      "tactical": true,
+      "fixedEligible": true,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "ca25-defend-stronghold",
+      "name": "Defend Stronghold",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "From round 2, hold an objective in your deployment zone at the end of your opponent’s turn: 3VP.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "ca25-marked-for-death",
+      "name": "Marked for Death",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Your opponent picks 3 Alpha targets and you pick 1 Gamma target. Score 5VP at the end of a turn in which an Alpha target dies, or 2VP if only the Gamma target died.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "ca25-secure-no-man-s-land",
+      "name": "Secure No Man’s Land",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Hold one No Man’s Land objective for 2VP, or two or more for 5VP.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "ca25-sabotage",
+      "name": "Sabotage",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Action with a unit in terrain outside your zone, completing at the end of your opponent’s next turn: 3VP, or 6VP if the unit is in the enemy deployment zone.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "ca25-area-denial",
+      "name": "Area Denial",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Your unit within 3\" of the centre: 2VP if no enemies are within 3\" of it, 5VP if none are within 6\".",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "ca25-recover-assets",
+      "name": "Recover Assets",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Action with 2+ units, each in a different area (your zone, No Man’s Land, enemy zone): 3VP for two, 5VP for three. You can redraw it in Incursion.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "ca25-a-tempting-target",
+      "name": "A Tempting Target",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Your opponent picks a No Man’s Land objective. Hold it at the end of either player’s turn: 5VP.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "ca25-extend-battle-lines",
+      "name": "Extend Battle Lines",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Hold objectives in both your deployment zone and No Man’s Land for 4VP, or one in No Man’s Land only for 2VP.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "ca25-overwhelming-force",
+      "name": "Overwhelming Force",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "3VP per enemy unit destroyed that started the turn on an objective (max 5VP). Leader and Bodyguard units count separately.",
+      "tactical": true,
+      "fixedEligible": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "ca25-display-of-might",
+      "name": "Display of Might",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "More of your units than your opponent’s wholly within No Man’s Land: 4VP. Redraw if drawn in round 1.",
+      "tactical": true,
+      "fixedEligible": false,
       "scoring": {
         "when": "end"
       },
@@ -1383,32 +3666,10 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
-      "summary": "Score for the biggest single unit you destroy this game.",
-      "role": "defender",
+      "summary": "4VP Fixed or 5VP Tactical per enemy unit with a starting strength of 13+ destroyed (max 5VP a turn). You can redraw it if there are none.",
+      "tactical": true,
+      "fixedEligible": true,
       "fixed": true,
-      "scoring": {
-        "when": "end"
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "end",
-          "appliesTo": "secondary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "secondary",
-      "id": "e11-a-tempting-target",
-      "name": "A Tempting Target",
-      "edition": "11e",
-      "season": "chapter-approved-2026-27",
-      "seed": true,
-      "text": null,
-      "summary": "Bait a strong enemy unit into a favourable fight or position.",
-      "role": "defender",
-      "fixed": false,
       "scoring": {
         "when": "end"
       },
@@ -1429,55 +3690,10 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
-      "summary": "Destroy enemy CHARACTER units.",
-      "role": "defender",
+      "summary": "Fixed: 3VP per enemy CHARACTER model destroyed, +1VP if it had 4+ Wounds. Tactical: 5VP if an enemy CHARACTER died this turn or none are left.",
+      "tactical": true,
+      "fixedEligible": true,
       "fixed": true,
-      "scoring": {
-        "when": "end"
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "end",
-          "appliesTo": "secondary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "secondary",
-      "id": "e11-beacon",
-      "name": "Beacon",
-      "edition": "11e",
-      "season": "chapter-approved-2026-27",
-      "seed": true,
-      "text": null,
-      "summary": "Keep a chosen unit alive outside your own deployment zone.",
-      "role": "defender",
-      "fixed": false,
-      "scoring": {
-        "when": "end"
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "end",
-          "appliesTo": "secondary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "secondary",
-      "id": "e11-behind-enemy-lines",
-      "name": "Behind Enemy Lines",
-      "edition": "11e",
-      "season": "chapter-approved-2026-27",
-      "seed": true,
-      "text": null,
-      "summary": "Have units wholly within the enemy deployment zone at end of turn.",
-      "role": "defender",
-      "fixed": false,
       "scoring": {
         "when": "end"
       },
@@ -1493,129 +3709,15 @@
     {
       "type": "secondary",
       "id": "e11-bring-it-down",
-      "name": "Bring it Down",
+      "name": "Bring It Down",
       "edition": "11e",
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
-      "summary": "Destroy enemy MONSTER / VEHICLE units; bigger ones score more.",
-      "role": "defender",
+      "summary": "4VP Fixed or 5VP Tactical per enemy model with 10+ Wounds destroyed (max 5VP a turn). You can redraw it if there are none.",
+      "tactical": true,
+      "fixedEligible": true,
       "fixed": true,
-      "scoring": {
-        "when": "end"
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "end",
-          "appliesTo": "secondary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "secondary",
-      "id": "e11-burden-of-trust",
-      "name": "Burden of Trust",
-      "edition": "11e",
-      "season": "chapter-approved-2026-27",
-      "seed": true,
-      "text": null,
-      "summary": "Place a token on an objective each round; score extra for holding that one.",
-      "role": "defender",
-      "fixed": false,
-      "scoring": {
-        "when": "end"
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "end",
-          "appliesTo": "secondary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "secondary",
-      "id": "e11-centre-ground",
-      "name": "Centre Ground",
-      "edition": "11e",
-      "season": "chapter-approved-2026-27",
-      "seed": true,
-      "text": null,
-      "summary": "Control objectives at the centre of the battlefield.",
-      "role": "defender",
-      "fixed": false,
-      "scoring": {
-        "when": "end"
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "end",
-          "appliesTo": "secondary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "secondary",
-      "id": "e11-cleanse",
-      "name": "Cleanse",
-      "edition": "11e",
-      "season": "chapter-approved-2026-27",
-      "seed": true,
-      "text": null,
-      "summary": "Perform an action on objectives you control to \"cleanse\" them.",
-      "role": "defender",
-      "fixed": false,
-      "scoring": {
-        "when": "end"
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "end",
-          "appliesTo": "secondary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "secondary",
-      "id": "e11-defend-stronghold",
-      "name": "Defend Stronghold",
-      "edition": "11e",
-      "season": "chapter-approved-2026-27",
-      "seed": true,
-      "text": null,
-      "summary": "Hold the objective in your own deployment zone.",
-      "role": "defender",
-      "fixed": false,
-      "scoring": {
-        "when": "end"
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "end",
-          "appliesTo": "secondary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "secondary",
-      "id": "e11-display-of-might",
-      "name": "Display of Might",
-      "edition": "11e",
-      "season": "chapter-approved-2026-27",
-      "seed": true,
-      "text": null,
-      "summary": "Have a strong showing of units near the centre of the table.",
-      "role": "defender",
-      "fixed": false,
       "scoring": {
         "when": "end"
       },
@@ -1636,32 +3738,10 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
-      "summary": "Have units in several different table quarters at once.",
-      "role": "defender",
+      "summary": "Presence (units wholly in a quarter, not within 6\" of the centre) in 3 quarters: 2VP Fixed or 3VP Tactical. In 4 quarters: 4VP Fixed or 5VP Tactical.",
+      "tactical": true,
+      "fixedEligible": true,
       "fixed": true,
-      "scoring": {
-        "when": "end"
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "end",
-          "appliesTo": "secondary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "secondary",
-      "id": "e11-forward-position",
-      "name": "Forward Position",
-      "edition": "11e",
-      "season": "chapter-approved-2026-27",
-      "seed": true,
-      "text": null,
-      "summary": "Hold an objective in the enemy’s half of the table.",
-      "role": "defender",
-      "fixed": false,
       "scoring": {
         "when": "end"
       },
@@ -1682,31 +3762,9 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
-      "summary": "Score for the number of enemy models / units destroyed this turn.",
-      "role": "defender",
-      "fixed": false,
-      "scoring": {
-        "when": "end"
-      },
-      "effects": [
-        {
-          "kind": "score",
-          "phase": "end",
-          "appliesTo": "secondary"
-        }
-      ],
-      "version": null
-    },
-    {
-      "type": "secondary",
-      "id": "e11-outflank",
-      "name": "Outflank",
-      "edition": "11e",
-      "season": "chapter-approved-2026-27",
-      "seed": true,
-      "text": null,
-      "summary": "Have units near two different table edges at once.",
-      "role": "defender",
+      "summary": "2VP per enemy unit destroyed this turn (max 5VP).",
+      "tactical": true,
+      "fixedEligible": false,
       "fixed": false,
       "scoring": {
         "when": "end"
@@ -1728,8 +3786,9 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
-      "summary": "Destroy enemy units while they are on an objective.",
-      "role": "defender",
+      "summary": "3VP per enemy unit destroyed that started the turn on an objective (max 5VP).",
+      "tactical": true,
+      "fixedEligible": false,
       "fixed": false,
       "scoring": {
         "when": "end"
@@ -1751,8 +3810,129 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
-      "summary": "Take and hold an objective the enemy previously controlled.",
-      "role": "defender",
+      "summary": "Once-per-turn action in a terrain area outside your territory: 5VP. You can redraw it while Cleanse is active.",
+      "tactical": true,
+      "fixedEligible": false,
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-display-of-might",
+      "name": "Display of Might",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "More of your units than the enemy’s wholly in No Man’s Land: 2VP at the end of your turn, 5VP at the end of your opponent’s turn.",
+      "tactical": true,
+      "fixedEligible": false,
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-outflank",
+      "name": "Outflank",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "A unit within 6\" of a table edge outside your territory: 3VP. Units near opposite edges (at least one outside your territory): 5VP.",
+      "tactical": true,
+      "fixedEligible": false,
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-beacon",
+      "name": "Beacon",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Pick a beacon unit when drawn. At the end of your opponent’s turn: 3VP if it is outside your deployment zone, 5VP if it is outside your territory.",
+      "tactical": true,
+      "fixedEligible": false,
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-cleanse",
+      "name": "Cleanse",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "Action on non-home objectives you then control: 2VP for one, 5VP for two or more. You can redraw it while Plunder is active.",
+      "tactical": true,
+      "fixedEligible": false,
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
+      "version": null
+    },
+    {
+      "type": "secondary",
+      "id": "e11-defend-stronghold",
+      "name": "Defend Stronghold",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
+      "seed": true,
+      "text": null,
+      "summary": "From round 2, hold your home objective at the end of your opponent’s turn for 3VP, +2VP if no enemies are in your deployment zone.",
+      "tactical": true,
+      "fixedEligible": false,
       "fixed": false,
       "scoring": {
         "when": "end"
@@ -1774,8 +3954,9 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
-      "summary": "Control objectives outside both deployment zones.",
-      "role": "defender",
+      "summary": "Hold 2+ No Man’s Land objectives (not home objectives): 5VP.",
+      "tactical": true,
+      "fixedEligible": false,
       "fixed": false,
       "scoring": {
         "when": "end"
@@ -1790,114 +3971,1554 @@
       "version": null
     },
     {
-      "type": "twist",
-      "id": "nodes-of-power",
-      "name": "Nodes of Power",
-      "edition": "10e",
-      "season": "pariah-nexus",
+      "type": "secondary",
+      "id": "e11-forward-position",
+      "name": "Forward Position",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
-      "summary": "Objectives can be \"activated\" for extra effect/scoring.",
+      "summary": "Hold the enemy home objective and/or every expansion objective: 5VP. You can redraw it in round 1.",
+      "tactical": true,
+      "fixedEligible": false,
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
       "version": null
     },
     {
-      "type": "twist",
-      "id": "hidden-supplies",
-      "name": "Hidden Supplies",
-      "edition": "10e",
-      "season": "pariah-nexus",
+      "type": "secondary",
+      "id": "e11-centre-ground",
+      "name": "Centre Ground",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
-      "summary": "Extra one-off supply tokens appear on the battlefield.",
+      "summary": "Your unit within 3\" of the centre: 3VP if no enemies are within 3\", 5VP if none are within 6\".",
+      "tactical": true,
+      "fixedEligible": false,
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
       "version": null
     },
     {
-      "type": "twist",
-      "id": "prepared-positions",
-      "name": "Prepared Positions",
-      "edition": "10e",
-      "season": "pariah-nexus",
+      "type": "secondary",
+      "id": "e11-a-tempting-target",
+      "name": "A Tempting Target",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
-      "summary": "Units gain a benefit while stationary / in cover early on.",
+      "summary": "Your opponent picks a No Man’s Land objective. Hold it at the end of your turn: 5VP.",
+      "tactical": true,
+      "fixedEligible": false,
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
       "version": null
     },
     {
-      "type": "twist",
-      "id": "smoke-and-mirrors",
-      "name": "Smoke and Mirrors",
-      "edition": "10e",
-      "season": "pariah-nexus",
+      "type": "secondary",
+      "id": "e11-behind-enemy-lines",
+      "name": "Behind Enemy Lines",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
-      "summary": "Visibility / targeting is restricted in some way this game.",
+      "summary": "3VP per unit wholly inside the enemy deployment zone (max 5VP). You can redraw it in round 1.",
+      "tactical": true,
+      "fixedEligible": false,
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
       "version": null
     },
     {
-      "type": "twist",
-      "id": "chilling-rain",
-      "name": "Chilling Rain",
-      "edition": "10e",
-      "season": "pariah-nexus",
+      "type": "secondary",
+      "id": "e11-burden-of-trust",
+      "name": "Burden of Trust",
+      "edition": "11e",
+      "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
-      "summary": "A board-wide modifier dampens advances or charges.",
-      "version": null
-    },
-    {
-      "type": "twist",
-      "id": "supply-drop",
-      "name": "Supply Drop",
-      "edition": "10e",
-      "season": "pariah-nexus",
-      "seed": true,
-      "text": null,
-      "summary": "A roaming objective / supply point moves or is contested.",
+      "summary": "Assign guard units to objectives. At the end of your opponent’s turn, 2VP per objective still guarded (max 5VP).",
+      "tactical": true,
+      "fixedEligible": false,
+      "fixed": false,
+      "scoring": {
+        "when": "end"
+      },
+      "effects": [
+        {
+          "kind": "score",
+          "phase": "end",
+          "appliesTo": "secondary"
+        }
+      ],
       "version": null
     },
     {
       "type": "gambit",
-      "id": "hold-the-line",
-      "name": "Hold the Line",
+      "id": "lev-proceed-as-planned",
+      "name": "Proceed as Planned",
       "edition": "10e",
-      "season": "pariah-nexus",
+      "season": "leviathan",
       "seed": true,
       "text": null,
-      "summary": "High-risk end-game gambit: big payoff for holding ground in the final rounds.",
+      "summary": "No gambit: you keep scoring your Primary Mission.",
       "scoring": {
         "when": "end",
         "fromRound": 5
       },
+      "vp": 0,
       "version": null
     },
     {
       "type": "gambit",
-      "id": "decisive-push",
-      "name": "Decisive Push",
+      "id": "lev-emergency-evacuation",
+      "name": "Emergency Evacuation",
       "edition": "10e",
-      "season": "pariah-nexus",
+      "season": "leviathan",
       "seed": true,
       "text": null,
-      "summary": "High-risk end-game gambit rewarding an aggressive late push.",
+      "summary": "At the end of your 5th turn, roll a D6 for each unit wholly within 6\" of the centre (-1 if Battle-shocked). Each 4+ is evacuated. Evacuate at least half your units on the table (minimum 4) to score 30VP.",
       "scoring": {
         "when": "end",
         "fromRound": 5
       },
+      "vp": 30,
       "version": null
     },
     {
       "type": "gambit",
-      "id": "last-stand",
-      "name": "Last Stand",
+      "id": "lev-orbital-strike-coordinates",
+      "name": "Orbital Strike Coordinates",
       "edition": "10e",
-      "season": "pariah-nexus",
+      "season": "leviathan",
       "seed": true,
       "text": null,
-      "summary": "High-risk end-game gambit scored on surviving / contesting at game end.",
+      "summary": "At the end of your 5th turn, with a unit that is not Battle-shocked wholly within 9\" of a corner outside your zone, roll 2D6 +1 for each other corner you occupy. On 12+ you score 30VP.",
       "scoring": {
         "when": "end",
         "fromRound": 5
       },
+      "vp": 30,
+      "version": null
+    },
+    {
+      "type": "gambit",
+      "id": "lev-delaying-tactics",
+      "name": "Delaying Tactics",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "summary": "At the end of your 5th turn, roll a D6 for each enemy unit in Engagement Range of yours (+1 if it is Battle-shocked, -1 if your unit is). Each 4+ is delayed. Delay at least half of them (minimum 4) to score 30VP.",
+      "scoring": {
+        "when": "end",
+        "fromRound": 5
+      },
+      "vp": 30,
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "lev-mission-a",
+      "name": "Mission A",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "letter": "A",
+      "primary": "lev-take-and-hold",
+      "twist": "lev-chilling-rain",
+      "deployment": "lev-search-and-destroy",
+      "layouts": [
+        1,
+        3,
+        4
+      ],
+      "summary": "Take and Hold · Chilling Rain · Search and Destroy (terrain layouts 1, 3, 4)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "lev-mission-b",
+      "name": "Mission B",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "letter": "B",
+      "primary": "lev-priority-targets",
+      "twist": "lev-hidden-supplies",
+      "deployment": "lev-search-and-destroy",
+      "layouts": [
+        1,
+        3,
+        4
+      ],
+      "summary": "Priority Targets · Hidden Supplies · Search and Destroy (terrain layouts 1, 3, 4)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "lev-mission-c",
+      "name": "Mission C",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "letter": "C",
+      "primary": "lev-the-ritual",
+      "twist": "lev-scrambler-fields",
+      "deployment": "lev-sweeping-engagement",
+      "layouts": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "summary": "The Ritual · Scrambler Fields · Sweeping Engagement (terrain layouts 1, 2, 3, 4)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "lev-mission-d",
+      "name": "Mission D",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "letter": "D",
+      "primary": "lev-deploy-servo-skulls",
+      "twist": "lev-chilling-rain",
+      "deployment": "lev-search-and-destroy",
+      "layouts": [
+        1,
+        3,
+        4
+      ],
+      "summary": "Deploy Servo-Skulls · Chilling Rain · Search and Destroy (terrain layouts 1, 3, 4)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "lev-mission-e",
+      "name": "Mission E",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "letter": "E",
+      "primary": "lev-take-and-hold",
+      "twist": "lev-chosen-battlefield",
+      "deployment": "lev-sweeping-engagement",
+      "layouts": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "summary": "Take and Hold · Chosen Battlefield · Sweeping Engagement (terrain layouts 1, 2, 3, 4)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "lev-mission-f",
+      "name": "Mission F",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "letter": "F",
+      "primary": "lev-supply-drop",
+      "twist": "lev-chilling-rain",
+      "deployment": "lev-search-and-destroy",
+      "layouts": [
+        1,
+        3,
+        4
+      ],
+      "summary": "Supply Drop · Chilling Rain · Search and Destroy (terrain layouts 1, 3, 4)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "lev-mission-g",
+      "name": "Mission G",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "letter": "G",
+      "primary": "lev-sites-of-power",
+      "twist": "lev-chilling-rain",
+      "deployment": "lev-hammer-and-anvil",
+      "layouts": [
+        1,
+        2,
+        4
+      ],
+      "summary": "Sites of Power · Chilling Rain · Hammer and Anvil (terrain layouts 1, 2, 4)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "lev-mission-h",
+      "name": "Mission H",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "letter": "H",
+      "primary": "lev-the-ritual",
+      "twist": "lev-chilling-rain",
+      "deployment": "lev-hammer-and-anvil",
+      "layouts": [
+        1,
+        2,
+        4
+      ],
+      "summary": "The Ritual · Chilling Rain · Hammer and Anvil (terrain layouts 1, 2, 4)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "lev-mission-i",
+      "name": "Mission I",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "letter": "I",
+      "primary": "lev-take-and-hold",
+      "twist": "lev-hidden-supplies",
+      "deployment": "lev-hammer-and-anvil",
+      "layouts": [
+        1,
+        2,
+        4
+      ],
+      "summary": "Take and Hold · Hidden Supplies · Hammer and Anvil (terrain layouts 1, 2, 4)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "lev-mission-j",
+      "name": "Mission J",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "letter": "J",
+      "primary": "lev-priority-targets",
+      "twist": "lev-chilling-rain",
+      "deployment": "lev-crucible-of-battle",
+      "layouts": [
+        1,
+        3,
+        4
+      ],
+      "summary": "Priority Targets · Chilling Rain · Crucible of Battle (terrain layouts 1, 3, 4)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "lev-mission-k",
+      "name": "Mission K",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "letter": "K",
+      "primary": "lev-deploy-servo-skulls",
+      "twist": "lev-hidden-supplies",
+      "deployment": "lev-crucible-of-battle",
+      "layouts": [
+        1,
+        3,
+        4
+      ],
+      "summary": "Deploy Servo-Skulls · Hidden Supplies · Crucible of Battle (terrain layouts 1, 3, 4)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "lev-mission-l",
+      "name": "Mission L",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "letter": "L",
+      "primary": "lev-scorched-earth",
+      "twist": "lev-chilling-rain",
+      "deployment": "lev-dawn-of-war",
+      "layouts": [
+        1,
+        2,
+        3
+      ],
+      "summary": "Scorched Earth · Chilling Rain · Dawn of War (terrain layouts 1, 2, 3)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "lev-mission-m",
+      "name": "Mission M",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "letter": "M",
+      "primary": "lev-purge-the-foe",
+      "twist": "lev-chilling-rain",
+      "deployment": "lev-crucible-of-battle",
+      "layouts": [
+        1,
+        3,
+        4
+      ],
+      "summary": "Purge the Foe · Chilling Rain · Crucible of Battle (terrain layouts 1, 3, 4)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "lev-mission-n",
+      "name": "Mission N",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "letter": "N",
+      "primary": "lev-priority-targets",
+      "twist": "lev-chosen-battlefield",
+      "deployment": "lev-dawn-of-war",
+      "layouts": [
+        1,
+        2,
+        3
+      ],
+      "summary": "Priority Targets · Chosen Battlefield · Dawn of War (terrain layouts 1, 2, 3)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "lev-mission-o",
+      "name": "Mission O",
+      "edition": "10e",
+      "season": "leviathan",
+      "seed": true,
+      "text": null,
+      "letter": "O",
+      "primary": "lev-vital-ground",
+      "twist": "lev-chilling-rain",
+      "deployment": "lev-crucible-of-battle",
+      "layouts": [
+        1,
+        3,
+        4
+      ],
+      "summary": "Vital Ground · Chilling Rain · Crucible of Battle (terrain layouts 1, 3, 4)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-a",
+      "name": "Mission A",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "A",
+      "primary": "pn-take-and-hold",
+      "twist": "pn-raise-banners",
+      "deployment": "pn-tipping-point",
+      "layouts": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8
+      ],
+      "summary": "Take and Hold · Raise Banners · Tipping Point (terrain layouts 1, 2, 4, 6, 7, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-b",
+      "name": "Mission B",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "B",
+      "primary": "pn-purge-the-foe",
+      "twist": "pn-smoke-and-mirrors",
+      "deployment": "pn-tipping-point",
+      "layouts": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8
+      ],
+      "summary": "Purge the Foe · Smoke and Mirrors · Tipping Point (terrain layouts 1, 2, 4, 6, 7, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-c",
+      "name": "Mission C",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "C",
+      "primary": "pn-linchpin",
+      "twist": "pn-fog-of-war",
+      "deployment": "pn-tipping-point",
+      "layouts": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8
+      ],
+      "summary": "Linchpin · Fog of War · Tipping Point (terrain layouts 1, 2, 4, 6, 7, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-d",
+      "name": "Mission D",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "D",
+      "primary": "pn-scorched-earth",
+      "twist": "pn-swift-action",
+      "deployment": "pn-tipping-point",
+      "layouts": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8
+      ],
+      "summary": "Scorched Earth · Swift Action · Tipping Point (terrain layouts 1, 2, 4, 6, 7, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-e",
+      "name": "Mission E",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "E",
+      "primary": "pn-take-and-hold",
+      "twist": "pn-prepared-positions",
+      "deployment": "pn-hammer-and-anvil",
+      "layouts": [
+        1,
+        7,
+        8
+      ],
+      "summary": "Take and Hold · Prepared Positions · Hammer and Anvil (terrain layouts 1, 7, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-f",
+      "name": "Mission F",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "F",
+      "primary": "pn-burden-of-trust",
+      "twist": "pn-hidden-supplies",
+      "deployment": "pn-hammer-and-anvil",
+      "layouts": [
+        1,
+        7,
+        8
+      ],
+      "summary": "Burden of Trust · Hidden Supplies · Hammer and Anvil (terrain layouts 1, 7, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-g",
+      "name": "Mission G",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "G",
+      "primary": "pn-the-ritual",
+      "twist": "pn-stalwarts",
+      "deployment": "pn-hammer-and-anvil",
+      "layouts": [
+        1,
+        7,
+        8
+      ],
+      "summary": "The Ritual · Stalwarts · Hammer and Anvil (terrain layouts 1, 7, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-h",
+      "name": "Mission H",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "H",
+      "primary": "pn-supply-drop",
+      "twist": "pn-smoke-and-mirrors",
+      "deployment": "pn-hammer-and-anvil",
+      "layouts": [
+        1,
+        7,
+        8
+      ],
+      "summary": "Supply Drop · Smoke and Mirrors · Hammer and Anvil (terrain layouts 1, 7, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-i",
+      "name": "Mission I",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "I",
+      "primary": "pn-burden-of-trust",
+      "twist": "pn-prepared-positions",
+      "deployment": "pn-search-and-destroy",
+      "layouts": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "summary": "Burden of Trust · Prepared Positions · Search and Destroy (terrain layouts 1, 2, 3, 4, 6)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-j",
+      "name": "Mission J",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "J",
+      "primary": "pn-linchpin",
+      "twist": "pn-raise-banners",
+      "deployment": "pn-search-and-destroy",
+      "layouts": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "summary": "Linchpin · Raise Banners · Search and Destroy (terrain layouts 1, 2, 3, 4, 6)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-k",
+      "name": "Mission K",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "K",
+      "primary": "pn-scorched-earth",
+      "twist": "pn-stalwarts",
+      "deployment": "pn-search-and-destroy",
+      "layouts": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "summary": "Scorched Earth · Stalwarts · Search and Destroy (terrain layouts 1, 2, 3, 4, 6)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-l",
+      "name": "Mission L",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "L",
+      "primary": "pn-take-and-hold",
+      "twist": "pn-hidden-supplies",
+      "deployment": "pn-search-and-destroy",
+      "layouts": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "summary": "Take and Hold · Hidden Supplies · Search and Destroy (terrain layouts 1, 2, 3, 4, 6)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-m",
+      "name": "Mission M",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "M",
+      "primary": "pn-purge-the-foe",
+      "twist": "pn-rapid-escalation",
+      "deployment": "pn-crucible-of-battle",
+      "layouts": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ],
+      "summary": "Purge the Foe · Rapid Escalation · Crucible of Battle (terrain layouts 1, 2, 4, 6, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-n",
+      "name": "Mission N",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "N",
+      "primary": "pn-the-ritual",
+      "twist": "pn-swift-action",
+      "deployment": "pn-crucible-of-battle",
+      "layouts": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ],
+      "summary": "The Ritual · Swift Action · Crucible of Battle (terrain layouts 1, 2, 4, 6, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-o",
+      "name": "Mission O",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "O",
+      "primary": "pn-terraform",
+      "twist": "pn-stalwarts",
+      "deployment": "pn-crucible-of-battle",
+      "layouts": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ],
+      "summary": "Terraform · Stalwarts · Crucible of Battle (terrain layouts 1, 2, 4, 6, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-p",
+      "name": "Mission P",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "P",
+      "primary": "pn-scorched-earth",
+      "twist": "pn-inspired-leadership",
+      "deployment": "pn-crucible-of-battle",
+      "layouts": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ],
+      "summary": "Scorched Earth · Inspired Leadership · Crucible of Battle (terrain layouts 1, 2, 4, 6, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-q",
+      "name": "Mission Q",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "Q",
+      "primary": "pn-supply-drop",
+      "twist": "pn-rapid-escalation",
+      "deployment": "pn-sweeping-engagement",
+      "layouts": [
+        3,
+        5
+      ],
+      "summary": "Supply Drop · Rapid Escalation · Sweeping Engagement (terrain layouts 3, 5)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-r",
+      "name": "Mission R",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "R",
+      "primary": "pn-terraform",
+      "twist": "pn-swift-action",
+      "deployment": "pn-sweeping-engagement",
+      "layouts": [
+        3,
+        5
+      ],
+      "summary": "Terraform · Swift Action · Sweeping Engagement (terrain layouts 3, 5)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-s",
+      "name": "Mission S",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "S",
+      "primary": "pn-linchpin",
+      "twist": "pn-raise-banners",
+      "deployment": "pn-dawn-of-war",
+      "layouts": [
+        5
+      ],
+      "summary": "Linchpin · Raise Banners · Dawn of War (terrain layouts 5)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "pn-mission-t",
+      "name": "Mission T",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "letter": "T",
+      "primary": "pn-unexploded-ordnance",
+      "twist": "pn-inspired-leadership",
+      "deployment": "pn-dawn-of-war",
+      "layouts": [
+        5
+      ],
+      "summary": "Unexploded Ordnance · Inspired Leadership · Dawn of War (terrain layouts 5)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-a",
+      "name": "Mission A",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "A",
+      "primary": "ca25-take-and-hold",
+      "twist": null,
+      "deployment": "ca25-tipping-point",
+      "layouts": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8
+      ],
+      "summary": "Take and Hold · Tipping Point (terrain layouts 1, 2, 4, 6, 7, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-b",
+      "name": "Mission B",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "B",
+      "primary": "ca25-supply-drop",
+      "twist": null,
+      "deployment": "ca25-tipping-point",
+      "layouts": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8
+      ],
+      "summary": "Supply Drop · Tipping Point (terrain layouts 1, 2, 4, 6, 7, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-c",
+      "name": "Mission C",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "C",
+      "primary": "ca25-linchpin",
+      "twist": null,
+      "deployment": "ca25-tipping-point",
+      "layouts": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8
+      ],
+      "summary": "Linchpin · Tipping Point (terrain layouts 1, 2, 4, 6, 7, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-d",
+      "name": "Mission D",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "D",
+      "primary": "ca25-scorched-earth",
+      "twist": null,
+      "deployment": "ca25-tipping-point",
+      "layouts": [
+        1,
+        2,
+        4,
+        6,
+        7,
+        8
+      ],
+      "summary": "Scorched Earth · Tipping Point (terrain layouts 1, 2, 4, 6, 7, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-e",
+      "name": "Mission E",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "E",
+      "primary": "ca25-take-and-hold",
+      "twist": null,
+      "deployment": "ca25-hammer-and-anvil",
+      "layouts": [
+        1,
+        7,
+        8
+      ],
+      "summary": "Take and Hold · Hammer and Anvil (terrain layouts 1, 7, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-f",
+      "name": "Mission F",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "F",
+      "primary": "ca25-hidden-supplies",
+      "twist": null,
+      "deployment": "ca25-hammer-and-anvil",
+      "layouts": [
+        1,
+        7,
+        8
+      ],
+      "summary": "Hidden Supplies · Hammer and Anvil (terrain layouts 1, 7, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-g",
+      "name": "Mission G",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "G",
+      "primary": "ca25-purge-the-foe",
+      "twist": null,
+      "deployment": "ca25-hammer-and-anvil",
+      "layouts": [
+        1,
+        7,
+        8
+      ],
+      "summary": "Purge the Foe · Hammer and Anvil (terrain layouts 1, 7, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-h",
+      "name": "Mission H",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "H",
+      "primary": "ca25-supply-drop",
+      "twist": null,
+      "deployment": "ca25-hammer-and-anvil",
+      "layouts": [
+        1,
+        7,
+        8
+      ],
+      "summary": "Supply Drop · Hammer and Anvil (terrain layouts 1, 7, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-i",
+      "name": "Mission I",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "I",
+      "primary": "ca25-hidden-supplies",
+      "twist": null,
+      "deployment": "ca25-search-and-destroy",
+      "layouts": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "summary": "Hidden Supplies · Search and Destroy (terrain layouts 1, 2, 3, 4, 6)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-j",
+      "name": "Mission J",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "J",
+      "primary": "ca25-linchpin",
+      "twist": null,
+      "deployment": "ca25-search-and-destroy",
+      "layouts": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "summary": "Linchpin · Search and Destroy (terrain layouts 1, 2, 3, 4, 6)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-k",
+      "name": "Mission K",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "K",
+      "primary": "ca25-scorched-earth",
+      "twist": null,
+      "deployment": "ca25-search-and-destroy",
+      "layouts": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "summary": "Scorched Earth · Search and Destroy (terrain layouts 1, 2, 3, 4, 6)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-l",
+      "name": "Mission L",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "L",
+      "primary": "ca25-take-and-hold",
+      "twist": null,
+      "deployment": "ca25-search-and-destroy",
+      "layouts": [
+        1,
+        2,
+        3,
+        4,
+        6
+      ],
+      "summary": "Take and Hold · Search and Destroy (terrain layouts 1, 2, 3, 4, 6)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-m",
+      "name": "Mission M",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "M",
+      "primary": "ca25-purge-the-foe",
+      "twist": null,
+      "deployment": "ca25-crucible-of-battle",
+      "layouts": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ],
+      "summary": "Purge the Foe · Crucible of Battle (terrain layouts 1, 2, 4, 6, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-n",
+      "name": "Mission N",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "N",
+      "primary": "ca25-hidden-supplies",
+      "twist": null,
+      "deployment": "ca25-crucible-of-battle",
+      "layouts": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ],
+      "summary": "Hidden Supplies · Crucible of Battle (terrain layouts 1, 2, 4, 6, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-o",
+      "name": "Mission O",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "O",
+      "primary": "ca25-terraform",
+      "twist": null,
+      "deployment": "ca25-crucible-of-battle",
+      "layouts": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ],
+      "summary": "Terraform · Crucible of Battle (terrain layouts 1, 2, 4, 6, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-p",
+      "name": "Mission P",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "P",
+      "primary": "ca25-scorched-earth",
+      "twist": null,
+      "deployment": "ca25-crucible-of-battle",
+      "layouts": [
+        1,
+        2,
+        4,
+        6,
+        8
+      ],
+      "summary": "Scorched Earth · Crucible of Battle (terrain layouts 1, 2, 4, 6, 8)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-q",
+      "name": "Mission Q",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "Q",
+      "primary": "ca25-supply-drop",
+      "twist": null,
+      "deployment": "ca25-sweeping-engagement",
+      "layouts": [
+        3,
+        5
+      ],
+      "summary": "Supply Drop · Sweeping Engagement (terrain layouts 3, 5)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-r",
+      "name": "Mission R",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "R",
+      "primary": "ca25-terraform",
+      "twist": null,
+      "deployment": "ca25-sweeping-engagement",
+      "layouts": [
+        3,
+        5
+      ],
+      "summary": "Terraform · Sweeping Engagement (terrain layouts 3, 5)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-s",
+      "name": "Mission S",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "S",
+      "primary": "ca25-linchpin",
+      "twist": null,
+      "deployment": "ca25-dawn-of-war",
+      "layouts": [
+        5
+      ],
+      "summary": "Linchpin · Dawn of War (terrain layouts 5)",
+      "version": null
+    },
+    {
+      "type": "tournament",
+      "id": "ca25-mission-t",
+      "name": "Mission T",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "letter": "T",
+      "primary": "ca25-purge-the-foe",
+      "twist": null,
+      "deployment": "ca25-dawn-of-war",
+      "layouts": [
+        5
+      ],
+      "summary": "Purge the Foe · Dawn of War (terrain layouts 5)",
+      "version": null
+    },
+    {
+      "type": "secret",
+      "id": "pn-unbroken-wall",
+      "legacyId": "unbroken-wall",
+      "name": "Unbroken Wall",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "At the end of the battle, control 3+ objectives outside your deployment zone.",
+      "vp": 20,
+      "scoring": {
+        "when": "end",
+        "fromRound": 5,
+        "hidden": true
+      },
+      "version": null
+    },
+    {
+      "type": "secret",
+      "id": "pn-shatter-cohesion",
+      "legacyId": "shatter-cohesion",
+      "name": "Shatter Cohesion",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "At the end of the battle, your opponent has no units left, or every one of their units is Battle-shocked, Below Half-strength, or more than 3\" from all objectives.",
+      "vp": 20,
+      "scoring": {
+        "when": "end",
+        "fromRound": 5,
+        "hidden": true
+      },
+      "version": null
+    },
+    {
+      "type": "secret",
+      "id": "pn-command-insertion",
+      "legacyId": "command-insertion",
+      "name": "Command Insertion",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "At the end of the battle, your WARLORD is on an objective you control in the enemy deployment zone.",
+      "vp": 20,
+      "scoring": {
+        "when": "end",
+        "fromRound": 5,
+        "hidden": true
+      },
+      "version": null
+    },
+    {
+      "type": "secret",
+      "id": "pn-war-of-attrition",
+      "legacyId": "war-of-attrition",
+      "name": "War of Attrition",
+      "edition": "10e",
+      "season": "pariah-nexus",
+      "seed": true,
+      "text": null,
+      "summary": "At the end of the battle, you have a BATTLELINE unit in the enemy zone, and your opponent has no BATTLELINE units left or all of them are in their own zone.",
+      "vp": 20,
+      "scoring": {
+        "when": "end",
+        "fromRound": 5,
+        "hidden": true
+      },
+      "version": null
+    },
+    {
+      "type": "secret",
+      "id": "secret-objectives",
+      "name": "Secret Objectives",
+      "seed": true,
+      "text": null,
+      "summary": "Hidden per-player objective revealed at game end. Add the pool locally.",
+      "scoring": {
+        "when": "end",
+        "fromRound": 5,
+        "hidden": true
+      },
+      "version": null
+    },
+    {
+      "type": "challenger",
+      "id": "ca25-burst-of-speed-focused-effort",
+      "name": "Burst of Speed / Focused Effort",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Stratagem (0CP) Burst of Speed: at the end of your Shooting phase, a unit that hasn’t moved this phase can make a D6\" Normal move. OR mission Focused Effort: 3VP if two or more of your units hit and wounded the same enemy unit this turn.",
+      "stratagem": "Burst of Speed",
+      "mission": "Focused Effort",
+      "vp": 3,
+      "version": null
+    },
+    {
+      "type": "challenger",
+      "id": "ca25-opportunistic-strike-sow-chaos",
+      "name": "Opportunistic Strike / Sow Chaos",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Stratagem (0CP) Opportunistic Strike: roll six D6 against an enemy unit within 6\" that isn’t in Engagement Range of you; 1 mortal wound per 4+. OR mission Sow Chaos: 3VP if models from two or more different enemy units were destroyed this turn.",
+      "stratagem": "Opportunistic Strike",
+      "mission": "Sow Chaos",
+      "vp": 3,
+      "version": null
+    },
+    {
+      "type": "challenger",
+      "id": "ca25-force-a-breach-secure-extraction-zone",
+      "name": "Force a Breach / Secure Extraction Zone",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Stratagem (0CP) Force a Breach: a unit can move horizontally through models and terrain this phase. OR mission Secure Extraction Zone: action (completes immediately) with a unit outside your zone and wholly within 9\" of a table edge: 3VP.",
+      "stratagem": "Force a Breach",
+      "mission": "Secure Extraction Zone",
+      "vp": 3,
+      "version": null
+    },
+    {
+      "type": "challenger",
+      "id": "ca25-great-haste-over-the-line",
+      "name": "Great Haste / Over the Line",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Stratagem (0CP) Great Haste: a unit adds D6\" to its Move this phase. OR mission Over the Line: 3VP if a unit (not AIRCRAFT or Battle-shocked) is in the enemy deployment zone.",
+      "stratagem": "Great Haste",
+      "mission": "Over the Line",
+      "vp": 3,
+      "version": null
+    },
+    {
+      "type": "challenger",
+      "id": "ca25-pivotal-moment-attrition",
+      "name": "Pivotal Moment / Attrition",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Stratagem (0CP) Pivotal Moment: a unit can shoot and charge after Advancing or Falling Back this turn. OR mission Attrition: 3VP if you destroyed an enemy unit this turn.",
+      "stratagem": "Pivotal Moment",
+      "mission": "Attrition",
+      "vp": 3,
+      "version": null
+    },
+    {
+      "type": "challenger",
+      "id": "ca25-renewed-focus-establish-comms",
+      "name": "Renewed Focus / Establish Comms",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Stratagem (0CP) Renewed Focus: a unit re-rolls Hit rolls of 1 and Wound rolls of 1 this phase. OR mission Establish Comms: action (completes immediately) with a unit more than 15\" from all your other units: 3VP.",
+      "stratagem": "Renewed Focus",
+      "mission": "Establish Comms",
+      "vp": 3,
+      "version": null
+    },
+    {
+      "type": "challenger",
+      "id": "ca25-harboured-power-dug-in",
+      "name": "Harboured Power / Dug In",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Stratagem (0CP) Harboured Power: a unit’s weapons gain [HAZARDOUS] plus your choice of [LETHAL HITS] or [SUSTAINED HITS 1] this phase. OR mission Dug In: 1VP per objective you control (max 3VP).",
+      "stratagem": "Harboured Power",
+      "mission": "Dug In",
+      "vp": 3,
+      "version": null
+    },
+    {
+      "type": "challenger",
+      "id": "ca25-all-in-self-preservation",
+      "name": "All In / Self Preservation",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Stratagem (0CP) All In: a unit’s Pile-in and Consolidation moves go up to 6\" and don’t have to end closer to the nearest enemy. OR mission Self Preservation: action with a unit that ends your turn more than 18\" from every enemy unit: 3VP.",
+      "stratagem": "All In",
+      "mission": "Self Preservation",
+      "vp": 3,
+      "version": null
+    },
+    {
+      "type": "challenger",
+      "id": "ca25-strategic-retreat-zone-defence",
+      "name": "Strategic Retreat / Zone Defence",
+      "edition": "10e",
+      "season": "chapter-approved-2025-26",
+      "seed": true,
+      "text": null,
+      "summary": "Stratagem (0CP) Strategic Retreat: remove a unit from the table into Strategic Reserves. OR mission Zone Defence: 1VP per area you occupy (your zone, within 6\" of the centre, No Man’s Land, enemy zone), one unit per area, max 3VP.",
+      "stratagem": "Strategic Retreat",
+      "mission": "Zone Defence",
+      "vp": 3,
+      "version": null
+    },
+    {
+      "type": "challenger",
+      "id": "challenger-deck",
+      "name": "Challenger Deck",
+      "seed": true,
+      "text": null,
+      "summary": "Optional challenge cards drawn for handicap / bonus objectives. Add individual cards locally.",
       "version": null
     },
     {
@@ -1940,29 +5561,6 @@
         }
       ],
       "effects": [],
-      "version": null
-    },
-    {
-      "type": "challenger",
-      "id": "challenger-deck",
-      "name": "Challenger Deck",
-      "seed": true,
-      "text": null,
-      "summary": "Optional challenge cards drawn for handicap / bonus objectives. Add individual cards locally.",
-      "version": null
-    },
-    {
-      "type": "secret",
-      "id": "secret-objectives",
-      "name": "Secret Objectives",
-      "seed": true,
-      "text": null,
-      "summary": "Hidden per-player objective revealed at game end. Add the pool locally.",
-      "scoring": {
-        "when": "end",
-        "fromRound": 5,
-        "hidden": true
-      },
       "version": null
     },
     {
@@ -2056,7 +5654,7 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
-      "summary": "Infiltration: push fast, resilient units into the enemy’s own territory to act.",
+      "summary": "Sabotage and misdirection: traps, decoys and actions in the enemy’s territory.",
       "version": null
     },
     {
@@ -2067,7 +5665,7 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
-      "summary": "Mobility and reach: contest ground across the whole table rather than a fixed line.",
+      "summary": "Reach and information: spread across the table and run intel actions.",
       "version": null
     },
     {
@@ -2078,7 +5676,7 @@
       "season": "chapter-approved-2026-27",
       "seed": true,
       "text": null,
-      "summary": "Objective actions: perform actions at key locations while still holding ground.",
+      "summary": "Objective actions at key locations while still holding ground.",
       "version": null
     }
   ],

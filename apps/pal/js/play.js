@@ -25,10 +25,11 @@ window.Pal = window.Pal || {};
     { type: 'disposition', label: 'Force Dispositions' },
     { type: 'primary', label: 'Primary Missions' },
     { type: 'deployment', label: 'Deployments' },
+    { type: 'tournament', label: 'Tournament Mission Pool' },
     { type: 'secondary', label: 'Secondary Missions' },
     { type: 'twist', label: 'Mission Rules / Twists' },
     { type: 'gambit', label: 'Gambits' },
-    { type: 'secret', label: 'Secret Objectives' },
+    { type: 'secret', label: 'Secret Missions / Objectives' },
     { type: 'misery', label: 'Misery (Horde Mode)' },
     { type: 'challenger', label: 'Challenger Cards' },
     { type: 'detachment', label: 'Detachments (effects schema)' }
@@ -81,10 +82,17 @@ window.Pal = window.Pal || {};
   }
 
   function controlsHtml() {
-    var seasons = DB.seasons();
+    // Every season of every edition, newest edition first, grouped by edition. Picking
+    // a season also switches the active edition (rulesdb.setActiveSeason), so older
+    // editions' seasons stay reachable after a newer edition becomes the default.
     var active = DB.activeSeason();
-    var opts = seasons.map(function (s) {
-      return '<option value="' + esc(s.id) + '"' + (s.id === active ? ' selected' : '') + '>' + esc(s.name) + '</option>';
+    var eds = DB.editions().sort(function (a, b) { return String(b.released || '').localeCompare(String(a.released || '')); });
+    var opts = eds.map(function (ed) {
+      var list = DB.seasons(ed.id);
+      if (!list.length) return '';
+      return '<optgroup label="' + esc(ed.name) + '">' + list.map(function (s) {
+        return '<option value="' + esc(s.id) + '"' + (s.id === active ? ' selected' : '') + '>' + esc(s.name) + '</option>';
+      }).join('') + '</optgroup>';
     }).join('');
     return '<div class="pl-controls no-print">' +
       '<label class="ctl">Season <select id="plSeason">' + opts + '</select></label>' +
@@ -129,6 +137,9 @@ window.Pal = window.Pal || {};
     container.querySelector('#plSeason').addEventListener('change', function () {
       DB.setActiveSeason(this.value);
       render(container);
+      // The game setup and secondary pickers list cards from the active season too.
+      if (Pal.gameshell && Pal.gameshell.render) Pal.gameshell.render();
+      if (Pal.scoring && Pal.scoring.render) Pal.scoring.render();
     });
     container.querySelector('#plExpMech').addEventListener('click', function () {
       download('pal-mechanics.json', DB.exportMechanics()); U.toast('Exported mechanics pack');

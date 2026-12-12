@@ -24,14 +24,14 @@ const FILES = [
   'packages/core/rulesdb.js',
   'packages/data/10e/editions.js',
   'packages/data/10e/seasons.js',
-  'packages/data/10e/missions.js',
-  'packages/data/10e/secondaries.js',
+  'packages/data/10e/leviathan.js',
+  'packages/data/10e/pariah-nexus.js',
+  'packages/data/10e/chapter-approved-2025-26.js',
   'packages/data/10e/extras.js',
   'packages/data/10e/detachments.js',
   'packages/data/11e/editions.js',
   'packages/data/11e/seasons.js',
-  'packages/data/11e/missions.js',
-  'packages/data/11e/secondaries.js',
+  'packages/data/11e/chapter-approved-2026-27.js',
   'packages/data/11e/detachments.js'
 ];
 
